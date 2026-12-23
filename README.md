@@ -17,8 +17,6 @@
 <p align="center">
   <a href="https://github.com/CharlieNotBrown/open-intelligent-ui/releases/latest"><img src="./docs/btn-extension.svg" height="44" alt="下载浏览器扩展 ZIP" /></a>
   &nbsp;
-  <a href="https://charlienotbrown.github.io/open-intelligent-ui/"><img src="./docs/btn-demo.svg" height="44" alt="在线互动试玩 Demo" /></a>
-  &nbsp;
   <a href="#本地-agent-安装dsh--antigravity--pi"><img src="./docs/btn-dsh.svg" height="44" alt="装进 dsh / Antigravity" /></a>
 </p>
 
@@ -61,7 +59,7 @@
 - **1 · 极简留白（`quiet`，默认）**：OpenAI / Dieter Rams 风格——去掉厚重外框和彩虹底色，靠留白和细分割线自然嵌入聊天流，节点用 6px 语义色点 + `01` 等宽序号。
 - **3 · 精密仪器（`linear`）**：Linear / Vercel Geist 风格——16px 极淡点阵画布、左侧 3.5px 语义色条、等宽数字与精密细线。
 
-在 **`dsh`** 中点击输入框左下角 `✦` 旁的皮肤按钮、在 **浏览器扩展** 弹窗里点「极简留白 / 精密仪器」、或在 **在线试玩页** 顶栏均可一键实时切换（自动持久化）。
+在 **`dsh`** 中点击输入框左下角 `✦` 旁的皮肤按钮、或在 **浏览器扩展** 弹窗里点「极简留白 / 精密仪器」，均可一键实时切换（自动持久化）。
 
 ---
 
@@ -127,8 +125,6 @@ dsh plugin --profile desktop add "file:$((Get-Location).Path -replace '\\','/')"
 | ```` ```ui-metrics ```` | **可排序指标对比条** | 默认 / 升序 / 降序切换，`lowerIsBetter` 自动标记最优或最低 |
 | ```` ```ui-cards ```` | **平行无序速览卡** | 分组筛选胶囊（仅用于工具/书单等无序集合，**不用于原理解析**） |
 
-> 先不想装？直接点 [**在线互动试玩 Demo**](https://charlienotbrown.github.io/open-intelligent-ui/)，不用填任何 Key 就能直接体验全部交互。
-
 ## 实测 Token 开销
 
 | 开销项 | 数值（实测参考） | 说明 |
@@ -150,8 +146,7 @@ npm install
 npm run build             # 构建 dsh 服务端与客户端包
 npm run build:extension   # 构建 Chrome/Edge 扩展到 adapters/browser-extension/dist
 npm run pack:extension    # 打包可分发的扩展 ZIP 到 release/
-npm run build:demo        # 构建 GitHub Pages 在线试玩页到 docs/
-npm test                  # 运行全部 28 项单元测试
+npm test                  # 运行全部 29 项单元测试
 ```
 
 ## License

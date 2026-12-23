@@ -17,8 +17,6 @@
 <p align="center">
   <a href="https://github.com/CharlieNotBrown/open-intelligent-ui/releases/latest"><img src="./docs/btn-extension.svg" height="44" alt="Download Browser Extension ZIP" /></a>
   &nbsp;
-  <a href="https://charlienotbrown.github.io/open-intelligent-ui/"><img src="./docs/btn-demo.svg" height="44" alt="Try Live Interactive Demo" /></a>
-  &nbsp;
   <a href="#local-agent-install-dsh--antigravity--pi"><img src="./docs/btn-dsh.svg" height="44" alt="Install for dsh / Antigravity" /></a>
 </p>
 
@@ -55,7 +53,7 @@ Auto-detects both explicit `ui-*` fences and Web Gemini's generic `Code snippet`
 - **Quiet Canvas (`quiet`, default)**: OpenAI / Dieter Rams-inspired hairline flow blending seamlessly into chat prose with subtle 6px status dots, `01` monospaced step indices, custom thin-track sliders, and sculptural `tabular-nums`.
 - **Linear Precision (`linear`)**: Linear / Vercel Geist-inspired crisp cards with a subtle 16px dot-grid SVG stage, 3.5px left accent stripes, and monospaced readouts.
 
-Switch live from the skin toggle next to `✦` in **`dsh`**, the **browser extension popup**, or the **live demo top bar** (both Light and Dark modes supported).
+Switch live from the skin toggle next to `✦` in **`dsh`** or the **browser extension popup** (both Light and Dark modes supported).
 
 ## Local Agent Install (`dsh` / Antigravity / Pi)
 
@@ -81,10 +79,6 @@ dsh plugin --profile desktop add file:$(pwd)
 | **Antigravity App** | [`adapters/antigravity/`](./adapters/antigravity/) | ✅ Included | **5 MCP App Warm Tactile tools** + soft-tinted Mermaid rules + inline SVG escape hatch |
 | **Pi / Custom Hosts** | [`adapters/pi/`](./adapters/pi/) | 📖 Guide | Zero-dependency shared kernel in `src/shared/` |
 
-## Try the Live Demo
-
-No API key required: **[charlienotbrown.github.io/open-intelligent-ui](https://charlienotbrown.github.io/open-intelligent-ui/)**
-
 ## Token Overhead
 
 - **System prompt**: ~**1,430 tokens** (3,523 chars), cached cleanly across multi-turn conversations.
@@ -103,7 +97,6 @@ npm install
 npm run build
 npm run build:extension
 npm run pack:extension
-npm run build:demo
 npm test
 ```
 
