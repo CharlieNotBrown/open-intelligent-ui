@@ -1,0 +1,80 @@
+{
+  "name": "dsh-intelligent-ui",
+  "version": "0.2.1",
+  "description": "Inline streaming Warm Tactile interactive UI for DeepSeek Harness: mix prose with live comparison cards, calculators, checklists, metrics, semantic flow diagrams, and overview cards—with zero extra tool round-trips and partial JSON streaming.",
+  "license": "MIT",
+  "author": "CharlieNotBrown",
+  "homepage": "https://github.com/CharlieNotBrown/open-intelligent-ui#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CharlieNotBrown/open-intelligent-ui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/CharlieNotBrown/open-intelligent-ui/issues"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "README.en.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "dsh-plugin",
+    "dsh",
+    "deepseek-harness",
+    "intelligent-ui",
+    "generative-ui",
+    "streaming-ui",
+    "warm-tactile",
+    "chat",
+    "react",
+    "cards",
+    "calculator",
+    "checklist",
+    "flowchart"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "prepublishOnly": "node build.mjs && node --test test/*.test.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-chat",
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-ui-primitives"
+      ],
+      "platform": "web"
+    }
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1",
+    "@deepseek-ai/dsh-client-ui-primitives": ">=0.0.1-rc.1 <0.1.0 || >=0.1.0-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-client-ui-slots": ">=0.0.1-rc.1 <0.1.0 || >=0.1.0-rc.1 <0.3.0-0",
+    "@deepseek-ai/dsh-system-prompt": ">=0.0.1-rc.1 <0.1.0 || >=0.1.0-rc.1 <0.3.0-0",
+    "@deepseek-ai/schemastery": "^3.18.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

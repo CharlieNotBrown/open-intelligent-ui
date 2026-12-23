@@ -1,0 +1,8 @@
+# Intelligent UI prompt + inline streaming Warm Tactile widgets for DeepSeek Harness.
+# Install: dsh plugin --profile desktop add file:<path-to-open-intelligent-ui>
+- insert:
+    - id: intelligent-ui
+      name: dsh-intelligent-ui
+      config:
+        sectionOrder: 80
+        sectionName: intelligent-ui:prompt

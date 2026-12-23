@@ -1,0 +1,11 @@
+{
+  "name": "visual-expression",
+  "displayName": "温和卡片交互表达 (Warm Tactile UI)",
+  "description": "叙事节奏优先 + 段落内微图微表 + 交互组件按需直出：内置本地 MCP App 温和卡片引擎（对比卡、估算滑块、行动清单、指标条、平行速览卡），支持双向状态回传与可读彩色 Mermaid 规范，复杂动态机理图保留 HTML/SVG 逃生舱。",
+  "version": "3.1.0",
+  "suggestedPrompts": [
+    "对比 SQLite、PostgreSQL 和 DuckDB，帮我按不同场景选型",
+    "做一个云函数 vs 常驻容器的月成本估算滑块，看看多少流量划得来",
+    "给我一份 Node.js 服务上线前的可勾选检查清单，带关键命令"
+  ]
+}
