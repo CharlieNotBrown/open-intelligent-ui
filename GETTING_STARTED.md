@@ -12,7 +12,7 @@ Latest Release (Chrome/Edge Extension ZIP): `https://github.com/CharlieNotBrown/
 
 Best for users who chat inside a browser without installing Node.js or running terminal commands.
 
-1. Download `open-intelligent-ui-extension-v0.2.2.zip` from:
+1. Download `open-intelligent-ui-extension-v0.3.0.zip` from:
    `https://github.com/CharlieNotBrown/open-intelligent-ui/releases/latest`
 2. Extract the ZIP to a permanent local folder (do not delete it afterwards).
 3. Open `chrome://extensions/` (Chrome) or `edge://extensions/` (Edge):

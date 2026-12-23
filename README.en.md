@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License" /></a>
-  <img src="https://img.shields.io/badge/version-0.2.2-059669.svg" alt="Version 0.2.2" />
+  <img src="https://img.shields.io/badge/version-0.3.0-059669.svg" alt="Version 0.3.0" />
   <img src="https://img.shields.io/badge/node-%3E%3D20-339933.svg" alt="Node 20+" />
   <img src="https://img.shields.io/badge/security-zero--eval%20%26%20SVG%20allowlist-f59e0b.svg" alt="Zero eval & SVG allowlist" />
   <img src="https://img.shields.io/badge/platforms-Web%20%7C%20dsh%20%7C%20Antigravity%20%7C%20Pi-6366f1.svg" alt="Platforms" />
@@ -44,11 +44,18 @@
 
 ## Browser Extension (3 Steps, Zero CLI, No API Key)
 
-1. Download `open-intelligent-ui-extension-v0.2.2.zip` from [Latest Release](https://github.com/CharlieNotBrown/open-intelligent-ui/releases/latest) and extract it.
+1. Download `open-intelligent-ui-extension-v0.3.0.zip` from [Latest Release](https://github.com/CharlieNotBrown/open-intelligent-ui/releases/latest) and extract it.
 2. Open `chrome://extensions/` (or `edge://extensions/`), toggle **Developer mode**, click **Load unpacked**, and select the extracted `open-intelligent-ui-extension` folder.
 3. Click the extension toolbar icon → **Copy Gemini Skill prompt** → create a manual Skill named `open-intelligent-ui` on `gemini.google.com`, then ask `/open-intelligent-ui Explain how an air conditioner works`.
 
 Auto-detects both explicit `ui-*` fences and Web Gemini's generic `Code snippet` / `代码段` JSON blocks without touching ordinary code. Every card includes a **`查看源码` (View source)** toggle.
+
+## Dual Built-in Skins (Instant Live Switch)
+
+- **Quiet Canvas (`quiet`, default)**: OpenAI / Dieter Rams-inspired hairline flow blending seamlessly into chat prose with subtle 6px status dots, `01` monospaced step indices, custom thin-track sliders, and sculptural `tabular-nums`.
+- **Linear Precision (`linear`)**: Linear / Vercel Geist-inspired crisp cards with a subtle 16px dot-grid SVG stage, 3.5px left accent stripes, and monospaced readouts.
+
+Switch live from the skin toggle next to `✦` in **`dsh`**, the **browser extension popup**, or the **live demo top bar** (both Light and Dark modes supported).
 
 ## Local Agent Install (`dsh` / Antigravity / Pi)
 

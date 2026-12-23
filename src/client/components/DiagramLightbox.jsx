@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { useDiuiSkin } from '../skin.js';
 
 export const LightboxPortalContext = createContext(null);
 
@@ -9,6 +10,7 @@ const ZOOM_STEP = 0.25;
 
 export function DiagramLightbox({ open, title, subtitle, caption, onClose, children }) {
   const portalContainer = useContext(LightboxPortalContext);
+  const [skin] = useDiuiSkin();
   const [zoom, setZoom] = useState(1);
 
   useEffect(() => {
@@ -46,6 +48,7 @@ export function DiagramLightbox({ open, title, subtitle, caption, onClose, child
   return createPortal(
     <div
       className="diui-lightbox-backdrop"
+      data-diui-skin={portalContainer ? undefined : skin}
       role="dialog"
       aria-modal="true"
       aria-label={title || '放大预览'}

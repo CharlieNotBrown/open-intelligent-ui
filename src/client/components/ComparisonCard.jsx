@@ -42,12 +42,14 @@ export function ComparisonCard({ data, streaming, inputActions }) {
     : '';
 
   const headerRight = lenses.length > 0 ? (
-    <div className="diui-chips">
+    <div className="diui-seg" role="tablist" aria-label="评估视角">
       {lenses.map((l, idx) => (
         <button
           key={l.id || idx}
           type="button"
-          className={`diui-chip${idx === (lenses[activeLensIdx] ? activeLensIdx : 0) ? ' is-active' : ''}`}
+          role="tab"
+          aria-selected={idx === (lenses[activeLensIdx] ? activeLensIdx : 0)}
+          className={`diui-seg-btn${idx === (lenses[activeLensIdx] ? activeLensIdx : 0) ? ' is-active' : ''}`}
           onClick={() => setActiveLensIdx(idx)}
         >
           {l.label}

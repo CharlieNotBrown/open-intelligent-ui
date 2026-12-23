@@ -176,6 +176,7 @@ const DEMO_CHECKLIST = {
 
 function DemoApp() {
   const [dark, setDark] = useState(false);
+  const [skin, setSkin] = useState('quiet');
   const [draft, setDraft] = useState('');
   const [toast, setToast] = useState('');
   const toastTimer = useRef(null);
@@ -183,6 +184,10 @@ function DemoApp() {
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
   }, [dark]);
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-diui-skin', skin);
+  }, [skin]);
 
   useEffect(() => () => clearTimeout(toastTimer.current), []);
 
@@ -213,10 +218,26 @@ function DemoApp() {
             <span className="demo-logo" aria-hidden="true">✦</span>
             <div>
               <div className="demo-brand-title">Open Intelligent UI</div>
-              <div className="demo-brand-sub">免 API Key 在线互动体验（v0.2.2）</div>
+              <div className="demo-brand-sub">免 API Key 双皮肤体验（v0.3.0）</div>
             </div>
           </div>
           <div className="demo-nav">
+            <div className="diui-seg" role="tablist" aria-label="切换皮肤">
+              <button
+                type="button"
+                className={`diui-seg-btn${skin === 'quiet' ? ' is-active' : ''}`}
+                onClick={() => setSkin('quiet')}
+              >
+                极简留白
+              </button>
+              <button
+                type="button"
+                className={`diui-seg-btn${skin === 'linear' ? ' is-active' : ''}`}
+                onClick={() => setSkin('linear')}
+              >
+                精密仪器
+              </button>
+            </div>
             <button type="button" className="demo-nav-btn" onClick={() => setDark((d) => !d)}>
               {dark ? '☀️ 浅色' : '🌙 深色'}
             </button>

@@ -17,6 +17,7 @@ let globalPortalRoot = null;
 let scanTimer = null;
 let settleTimer = null;
 let currentTheme = 'light';
+let currentSkin = 'quiet';
 
 const blockStates = new WeakMap();
 const activeWrappers = new Set();
@@ -53,11 +54,23 @@ function detectHostTheme() {
   return 'light';
 }
 
-function applyThemeToHost(host, theme) {
+function applyThemeToHost(host, theme, skin = currentSkin) {
   if (!host) return;
   host.setAttribute('data-theme', theme);
+  host.setAttribute('data-diui-skin', skin);
   const inner = host.shadowRoot?.querySelector('.oiui-shadow-root');
-  if (inner) inner.setAttribute('data-theme', theme);
+  if (inner) {
+    inner.setAttribute('data-theme', theme);
+    inner.setAttribute('data-diui-skin', skin);
+  }
+}
+
+function syncSkinAll() {
+  applyThemeToHost(globalLightboxHost, currentTheme, currentSkin);
+  for (const wrapper of activeWrappers) {
+    const st = blockStates.get(wrapper);
+    if (st?.host) applyThemeToHost(st.host, currentTheme, currentSkin);
+  }
 }
 
 function ensureGlobalLightboxHost() {
@@ -77,6 +90,7 @@ function ensureGlobalLightboxHost() {
   const root = document.createElement('div');
   root.className = 'oiui-shadow-root oiui-portal-root';
   root.setAttribute('data-theme', currentTheme);
+  root.setAttribute('data-diui-skin', currentSkin);
   shadow.appendChild(root);
 
   document.documentElement.appendChild(host);
@@ -164,6 +178,7 @@ function ensureMount(wrapper, st) {
   const mountNode = document.createElement('div');
   mountNode.className = 'oiui-shadow-root';
   mountNode.setAttribute('data-theme', currentTheme);
+  mountNode.setAttribute('data-diui-skin', currentSkin);
   shadow.appendChild(mountNode);
 
   wrapper.parentNode?.insertBefore(host, wrapper.nextSibling);
@@ -328,15 +343,23 @@ function start() {
   });
 
   if (typeof chrome !== 'undefined' && chrome.storage?.local) {
-    chrome.storage.local.get({ enabled: true }, (res) => {
+    chrome.storage.local.get({ enabled: true, skin: 'quiet' }, (res) => {
       isEnabled = res?.enabled !== false;
+      currentSkin = res?.skin === 'linear' ? 'linear' : 'quiet';
+      syncSkinAll();
       if (isEnabled) scanDocument();
     });
     chrome.storage.onChanged?.addListener((changes, area) => {
-      if (area !== 'local' || !changes.enabled) return;
-      isEnabled = changes.enabled.newValue !== false;
-      if (isEnabled) scanDocument();
-      else disableAll();
+      if (area !== 'local') return;
+      if (changes.skin) {
+        currentSkin = changes.skin.newValue === 'linear' ? 'linear' : 'quiet';
+        syncSkinAll();
+      }
+      if (changes.enabled) {
+        isEnabled = changes.enabled.newValue !== false;
+        if (isEnabled) scanDocument();
+        else disableAll();
+      }
     });
   } else {
     scanDocument();

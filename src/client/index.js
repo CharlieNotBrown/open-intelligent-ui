@@ -1,5 +1,5 @@
 import { AssistantNodeView } from './AssistantNodeView.jsx';
-import { PromptToggleButton } from './PromptToggleButton.jsx';
+import { PromptToggleButton, SkinToggleButton } from './PromptToggleButton.jsx';
 import { reportDebug } from './debug.js';
 
 export const inject = ['slots'];
@@ -17,6 +17,14 @@ export function apply(ctx) {
             order: 0,
           },
           PromptToggleButton,
+        );
+        ctx.slots.register(
+          {
+            name: 'conversation.input.left',
+            id: 'intelligent-ui-skin-toggle',
+            order: 1,
+          },
+          SkinToggleButton,
         );
         reportDebug('registered-toggle', { id: 'intelligent-ui-prompt-toggle' });
       } catch (err) {

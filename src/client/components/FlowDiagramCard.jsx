@@ -143,24 +143,24 @@ export function FlowDiagramCard({ data, streaming, inputActions }) {
           <marker
             id={arrowId}
             viewBox="0 0 10 10"
-            refX="8.5"
+            refX="8"
             refY="5"
-            markerWidth="6.5"
-            markerHeight="6.5"
+            markerWidth="5.2"
+            markerHeight="5.2"
             orient="auto-start-reverse"
           >
-            <path d="M 1 1.5 L 9 5 L 1 8.5 z" className="diui-svg-arrow-head" />
+            <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" className="diui-svg-arrow-head" />
           </marker>
           <marker
             id={arrowActiveId}
             viewBox="0 0 10 10"
-            refX="8.5"
+            refX="8"
             refY="5"
-            markerWidth="7"
-            markerHeight="7"
+            markerWidth="5.6"
+            markerHeight="5.6"
             orient="auto-start-reverse"
           >
-            <path d="M 1 1.5 L 9 5 L 1 8.5 z" className="diui-svg-arrow-head is-active" />
+            <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" className="diui-svg-arrow-head is-active" />
           </marker>
         </defs>
 
@@ -218,13 +218,13 @@ export function FlowDiagramCard({ data, streaming, inputActions }) {
               {edge.label ? (
                 <g transform={`translate(${edge.labelX}, ${edge.labelY})`}>
                   <rect
-                    className="diui-svg-edge-pill"
-                    x={-edge.labelW / 2}
-                    y={-12}
-                    width={edge.labelW}
-                    height={24}
-                    rx={12}
-                    ry={12}
+                    className="diui-svg-edge-ko"
+                    x={-edge.labelW / 2 + 2}
+                    y={-10}
+                    width={Math.max(24, edge.labelW - 4)}
+                    height={20}
+                    rx={4}
+                    ry={4}
                   />
                   <text
                     className="diui-svg-edge-text"
@@ -241,13 +241,15 @@ export function FlowDiagramCard({ data, streaming, inputActions }) {
           );
         })}
 
-        {/* Nodes */}
-        {layout.nodes.map((node) => {
+        {/* Nodes: calm neutral surface + semantic dot (quiet) or 3.5px left stripe (linear) + mono index */}
+        {layout.nodes.map((node, idx) => {
           const toneClass = TONE_CLASS[node.tone] || 'diui-svg-tone-cool';
           const isDim = Boolean(activeId && !connectedNodes.has(node.id));
           const isSel = selectedId === node.id || (walkNode && walkNode.id === node.id);
-          const titleText = truncateForWidth(node.label, node.w - 20, 15);
-          const subText = node.sub ? truncateForWidth(node.sub, node.w - 20, 12.5) : '';
+          const titleText = truncateForWidth(node.label, Math.max(48, node.w - 64), 14.5);
+          const subText = node.sub ? truncateForWidth(node.sub, Math.max(48, node.w - 32), 12) : '';
+          const stepIdx = String(idx + 1).padStart(2, '0');
+          const titleY = subText ? node.y + 24 : node.cy;
           return (
             <g
               key={node.id}
@@ -271,41 +273,52 @@ export function FlowDiagramCard({ data, streaming, inputActions }) {
                 y={node.y}
                 width={node.w}
                 height={node.h}
-                rx="14"
-                ry="14"
+                rx="12"
+                ry="12"
               />
+              <rect
+                className="diui-svg-node-stripe"
+                x={node.x}
+                y={node.y + 12}
+                width="3.5"
+                height={Math.max(20, node.h - 24)}
+                rx="1.75"
+              />
+              <circle
+                className="diui-svg-node-dot"
+                cx={node.x + 18}
+                cy={titleY}
+                r="3.5"
+              />
+              <text
+                className="diui-svg-node-title"
+                x={node.x + 30}
+                y={titleY}
+                textAnchor="start"
+                dominantBaseline="central"
+              >
+                {titleText}
+              </text>
+              <text
+                className="diui-svg-node-idx"
+                x={node.x + node.w - 14}
+                y={titleY}
+                textAnchor="end"
+                dominantBaseline="central"
+              >
+                {stepIdx}
+              </text>
               {subText ? (
-                <>
-                  <text
-                    className="diui-svg-node-title"
-                    x={node.cx}
-                    y={node.y + 24}
-                    textAnchor="middle"
-                    dominantBaseline="central"
-                  >
-                    {titleText}
-                  </text>
-                  <text
-                    className="diui-svg-node-sub"
-                    x={node.cx}
-                    y={node.y + 46}
-                    textAnchor="middle"
-                    dominantBaseline="central"
-                  >
-                    {subText}
-                  </text>
-                </>
-              ) : (
                 <text
-                  className="diui-svg-node-title"
-                  x={node.cx}
-                  y={node.cy}
-                  textAnchor="middle"
+                  className="diui-svg-node-sub"
+                  x={node.x + 18}
+                  y={node.y + 46}
+                  textAnchor="start"
                   dominantBaseline="central"
                 >
-                  {titleText}
+                  {subText}
                 </text>
-              )}
+              ) : null}
             </g>
           );
         })}

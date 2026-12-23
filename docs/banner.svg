@@ -40,7 +40,7 @@
     <!-- Top Pill -->
     <rect x="64" y="54" width="218" height="30" rx="15" fill="#dbeafe" stroke="#93c5fd" stroke-width="1"/>
     <circle cx="82" cy="69" r="4.5" fill="#2563eb"/>
-    <text x="95" y="74" font-size="13" font-weight="600" fill="#1e3a8a">Warm Tactile · v0.2.2</text>
+    <text x="95" y="74" font-size="13" font-weight="600" fill="#1e3a8a">Quiet · Linear · v0.3.0</text>
 
     <!-- Title -->
     <text x="64" y="138" font-size="52" font-weight="800" fill="#0f172a" letter-spacing="-1">Open Intelligent UI</text>

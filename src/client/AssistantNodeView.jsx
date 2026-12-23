@@ -3,6 +3,7 @@ import { MarkdownText, JsonBlock } from '@deepseek-ai/dsh-client-ui-primitives';
 import { splitAssistantText } from '../shared/split-text.js';
 import { UiBlockRenderer } from './UiBlockRenderer.jsx';
 import { reportDebug } from './debug.js';
+import { useDiuiSkin } from './skin.js';
 
 const reportedUiBlocks = new Set();
 
@@ -99,6 +100,7 @@ export const AssistantNodeView = memo(function AssistantNodeView({
   inputActions,
   groupPart,
 }) {
+  const [skin] = useDiuiSkin();
   const safeT = typeof t === 'function' ? t : (k) => k;
   const data = node?.data ?? {};
   const streaming = data.status === 'running';
@@ -234,6 +236,7 @@ export const AssistantNodeView = memo(function AssistantNodeView({
       className="diui-root"
       data-streaming={streaming || undefined}
       data-dsh-intelligent-ui=""
+      data-diui-skin={skin}
     >
       <div className="diui-body">
         {rendered}

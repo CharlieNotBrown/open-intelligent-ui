@@ -27,34 +27,39 @@ await esbuild.build({
 const coreCss = await fs.readFile(path.join(repoRoot, 'src', 'client', 'styles.css'), 'utf-8');
 const demoCss = `
 :root {
-  --dsw-alias-bg-layer-2: #f8fafc;
+  --dsw-alias-bg-layer-2: #f4f4f5;
   --dsw-alias-bg-layer-1: #ffffff;
-  --dsw-alias-label-primary: #111827;
-  --dsw-alias-label-secondary: #64748b;
-  --dsw-alias-border-l2: rgba(15, 23, 42, 0.11);
+  --dsw-alias-label-primary: #141413;
+  --dsw-alias-label-secondary: #57534e;
+  --dsw-alias-border-l2: rgba(20, 20, 19, 0.09);
   --dsw-alias-brand-primary: #2563eb;
-  --dsw-alias-state-success-primary: #059669;
-  --dsw-alias-state-warn-primary: #d97706;
-  --dsw-alias-state-error-primary: #dc2626;
-  --page-bg: #fdfaf6;
+  --dsw-alias-state-success-primary: #256f4e;
+  --dsw-alias-state-warn-primary: #b0731e;
+  --dsw-alias-state-error-primary: #c94a38;
+  --page-bg: #ffffff;
 }
 :root[data-theme="dark"] {
-  --dsw-alias-bg-layer-2: #1e2430;
-  --dsw-alias-bg-layer-1: #262e3d;
-  --dsw-alias-label-primary: #f1f5f9;
-  --dsw-alias-label-secondary: #94a3b8;
-  --dsw-alias-border-l2: rgba(226, 232, 240, 0.16);
-  --dsw-alias-brand-primary: #60a5fa;
-  --dsw-alias-state-success-primary: #34d399;
+  --dsw-alias-bg-layer-2: #181a1e;
+  --dsw-alias-bg-layer-1: #202328;
+  --dsw-alias-label-primary: #f3f2ef;
+  --dsw-alias-label-secondary: #a8a6a1;
+  --dsw-alias-border-l2: rgba(255, 255, 255, 0.1);
+  --dsw-alias-brand-primary: #6c8cff;
+  --dsw-alias-state-success-primary: #4cc38a;
   --dsw-alias-state-warn-primary: #fbbf24;
-  --dsw-alias-state-error-primary: #f87171;
-  --page-bg: #111622;
+  --dsw-alias-state-error-primary: #f06d59;
+  --page-bg: #111214;
+}
+:root[data-diui-skin="quiet"] .diui-widget {
+  --diui-ko: var(--page-bg);
+}
+:root[data-diui-skin="linear"] .diui-widget {
+  --diui-ko: var(--dsw-alias-bg-layer-2);
 }
 :root[data-theme="dark"] .diui-widget,
 :root[data-theme="dark"] .diui-lightbox-backdrop {
-  --diui-surface: #1e2430;
-  --diui-bg-card: #262e3d;
-  --diui-bg-bar: #191f2a;
+  --diui-surface: #181a1e;
+  --diui-surface-elev: #202328;
 }
 * { box-sizing: border-box; }
 body {

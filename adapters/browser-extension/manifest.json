@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Open Intelligent UI",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "description": "Render inline streaming Warm Tactile interactive cards, 2x2 SVG flowcharts, calculators, comparisons, and zoomable diagrams inside Web Gemini, DeepSeek, ChatGPT, and Claude.",
   "permissions": ["storage"],
   "icons": {

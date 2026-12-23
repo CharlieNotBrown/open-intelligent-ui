@@ -1,22 +1,24 @@
-/* dsh-intelligent-ui v0.2 · Unified Airy Warm Tactile (温和卡片风) */
-/* Automatically adapts to DeepSeek Harness light/dark themes via --dsw-alias-* tokens. */
+/* Open Intelligent UI v0.3 · Studio Dual-Skin Design System */
+/* Skin 1 (default): quiet  — 极简留白 (OpenAI / Dieter Rams) */
+/* Skin 2:           linear — 精密仪器 (Linear / Vercel Geist) */
+/* Adapts seamlessly to host light/dark modes via --dsw-alias-* tokens. */
 
 .diui-root {
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
+  gap: 0.75rem;
   min-width: 0;
 }
 
 .diui-body {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 0.9rem;
   min-width: 0;
 }
 
 .diui-think {
-  opacity: 0.85;
+  opacity: 0.82;
   font-size: 0.9em;
 }
 
@@ -25,37 +27,97 @@
   font-style: italic;
 }
 
-/* Single unified card shell — replaces stacked bordered boxes */
-.diui-widget {
-  --diui-surface: color-mix(in srgb, var(--dsw-alias-bg-layer-2, #f8fafc) 92%, #fff8f0 8%);
-  --diui-bg-card: var(--dsw-alias-bg-layer-1, #ffffff);
-  --diui-bg-bar: color-mix(in srgb, var(--dsw-alias-label-primary, #111827) 2.6%, var(--diui-surface));
-  --diui-text: var(--dsw-alias-label-primary, #111827);
-  --diui-text-muted: var(--dsw-alias-label-secondary, #64748b);
-  --diui-border: var(--dsw-alias-border-l2, rgba(15, 23, 42, 0.1));
-  --diui-border-soft: color-mix(in srgb, var(--diui-text) 8%, transparent);
+/* =========================================================================
+   Base Tokens — Skin 1: Quiet Canvas (极简留白)
+   ========================================================================= */
+.diui-widget,
+.diui-lightbox-backdrop {
+  --diui-ink: var(--dsw-alias-label-primary, #141413);
+  --diui-ink-2: var(--dsw-alias-label-secondary, #57534e);
+  --diui-ink-3: color-mix(in srgb, var(--diui-ink) 46%, transparent);
+  --diui-surface: color-mix(in srgb, var(--dsw-alias-bg-layer-2, #f7f7f6) 80%, transparent);
+  --diui-surface-elev: var(--dsw-alias-bg-layer-1, #ffffff);
+  --diui-line: var(--dsw-alias-border-l2, rgba(20, 20, 19, 0.1));
+  --diui-line-strong: color-mix(in srgb, var(--diui-ink) 18%, transparent);
+  --diui-accent: var(--diui-ink);
+  --diui-accent-fg: var(--dsw-alias-bg-layer-1, #ffffff);
+  --diui-ok: var(--dsw-alias-state-success-primary, #256f4e);
+  --diui-warn: var(--dsw-alias-state-warn-primary, #b0731e);
+  --diui-danger: var(--dsw-alias-state-error-primary, #c94a38);
   --diui-primary: var(--dsw-alias-brand-primary, #2563eb);
-  --diui-success: var(--dsw-alias-state-success-primary, #059669);
-  --diui-warning: var(--dsw-alias-state-warn-primary, #d97706);
-  --diui-danger: var(--dsw-alias-state-error-primary, #dc2626);
-  --diui-shadow-shell: 0 8px 26px -14px color-mix(in srgb, var(--diui-text) 16%, transparent);
-  --diui-shadow-lift: 0 6px 16px -10px color-mix(in srgb, var(--diui-text) 18%, transparent);
+  --diui-dot-cool: #2f6db0;
+  --diui-dot-warm: #c97328;
+  --diui-dot-hot: #c94a38;
+  --diui-dot-ok: #256f4e;
+  --diui-dot-ctrl: #b0891e;
+  --diui-ko: var(--dsw-alias-bg-layer-1, #ffffff);
   --diui-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --diui-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+}
 
+/* Skin 2 Token Overrides: Linear Precision (精密仪器) */
+[data-diui-skin="linear"] .diui-widget,
+.diui-lightbox-backdrop[data-diui-skin="linear"] {
+  --diui-accent: #3b5bdb;
+  --diui-accent-fg: #ffffff;
+  --diui-ok: #0d9488;
+  --diui-surface: color-mix(in srgb, var(--diui-ink) 3.5%, var(--dsw-alias-bg-layer-1, #ffffff));
+  --diui-surface-elev: var(--dsw-alias-bg-layer-1, #ffffff);
+  --diui-ko: var(--diui-surface);
+}
+
+[data-theme="dark"] [data-diui-skin="linear"] .diui-widget,
+[data-theme="dark"] .diui-lightbox-backdrop[data-diui-skin="linear"] {
+  --diui-accent: #6c8cff;
+  --diui-accent-fg: #0c0d10;
+  --diui-ok: #2dd4bf;
+  --diui-dot-cool: #65a3e6;
+  --diui-dot-warm: #f0974d;
+  --diui-dot-hot: #f06d59;
+  --diui-dot-ok: #4cc38a;
+  --diui-dot-ctrl: #e2b84a;
+}
+
+[data-theme="dark"] .diui-widget,
+[data-theme="dark"] .diui-lightbox-backdrop {
+  --diui-dot-cool: #65a3e6;
+  --diui-dot-warm: #f0974d;
+  --diui-dot-hot: #f06d59;
+  --diui-dot-ok: #4cc38a;
+  --diui-dot-ctrl: #e2b84a;
+  --diui-ko: var(--dsw-alias-bg-layer-2, #181a1e);
+}
+
+/* =========================================================================
+   Widget Shell — Quiet (open hairline flow) vs Linear (precision instrument)
+   ========================================================================= */
+.diui-widget {
   display: flex;
   flex-direction: column;
   width: 100%;
   min-width: 0;
-  margin: 6px 0;
-  border-radius: 20px;
-  border: 1px solid var(--diui-border);
-  background: var(--diui-surface);
-  box-shadow: var(--diui-shadow-shell);
-  color: var(--diui-text);
+  margin: 14px 0 18px;
+  padding: 18px 0 14px;
+  border-top: 1px solid var(--diui-line);
+  border-bottom: 1px solid var(--diui-line);
+  border-left: none;
+  border-right: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--diui-ink);
   font-size: 14px;
-  line-height: 1.5;
-  overflow: hidden;
+  line-height: 1.55;
   isolation: isolate;
+}
+
+[data-diui-skin="linear"] .diui-widget {
+  margin: 12px 0 16px;
+  padding: 16px 18px 14px;
+  border: 1px solid var(--diui-line);
+  border-radius: 14px;
+  background: var(--diui-surface-elev);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
 }
 
 .diui-widget *,
@@ -70,77 +132,117 @@
   color: inherit;
 }
 
-/* Integrated Header */
+/* Header */
 .diui-header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px 14px;
-  padding: 12px 16px;
-  border-bottom: 1px solid var(--diui-border-soft);
-  background: color-mix(in srgb, var(--diui-bg-card) 48%, transparent);
+  margin-bottom: 14px;
+  padding: 0;
+  border: none;
+  background: transparent;
 }
 
 .diui-content {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 14px 16px;
+  gap: 14px;
+  padding: 0;
   min-width: 0;
 }
 
 .diui-title-group {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
+  align-items: baseline;
+  gap: 6px 10px;
   min-width: 0;
 }
 
 .diui-title {
   margin: 0;
-  font-size: 15px;
-  font-weight: 650;
-  color: var(--diui-text);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--diui-ink);
 }
 
 .diui-subtitle {
   font-size: 12px;
-  padding: 2px 9px;
-  border-radius: 9999px;
-  color: var(--diui-text-muted);
-  background: color-mix(in srgb, var(--diui-text) 6%, transparent);
-  white-space: nowrap;
+  color: var(--diui-ink-3);
+  font-weight: 450;
+}
+
+[data-diui-skin="linear"] .diui-subtitle {
+  font-family: var(--diui-mono);
+  font-size: 11px;
 }
 
 .diui-live-pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 500;
-  padding: 2px 10px;
+  padding: 1px 8px;
   border-radius: 9999px;
-  color: var(--diui-primary);
-  background: color-mix(in srgb, var(--diui-primary) 12%, transparent);
+  color: var(--diui-ink-2);
+  background: color-mix(in srgb, var(--diui-ink) 6%, transparent);
   white-space: nowrap;
 }
 
 .diui-live-dot {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
   border-radius: 9999px;
-  background: var(--diui-primary);
+  background: var(--diui-accent);
   animation: diuiPulse 1.2s ease-in-out infinite;
 }
 
 @keyframes diuiPulse {
-  0%, 100% { opacity: 0.35; transform: scale(0.85); }
+  0%, 100% { opacity: 0.3; transform: scale(0.85); }
   50% { opacity: 1; transform: scale(1.1); }
 }
 
-/* Filter / Lens / Action Chips */
+/* Segmented Control (Comparison Lenses) */
+.diui-seg {
+  display: inline-flex;
+  align-items: center;
+  padding: 2.5px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--diui-ink) 5.5%, transparent);
+  border: 1px solid var(--diui-line);
+  gap: 2px;
+}
+
+.diui-seg-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: var(--diui-ink-2);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 3.5px 11px;
+  border-radius: 6.5px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+}
+
+.diui-seg-btn:hover {
+  color: var(--diui-ink);
+}
+
+.diui-seg-btn.is-active {
+  background: var(--diui-surface-elev);
+  color: var(--diui-ink);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+/* Action Chips */
 .diui-chips {
   display: flex;
   flex-wrap: wrap;
@@ -150,33 +252,37 @@
 
 .diui-chip {
   appearance: none;
-  border: 1px solid var(--diui-border-soft);
-  background: color-mix(in srgb, var(--diui-text) 5%, transparent);
-  color: var(--diui-text-muted);
+  border: 1px solid var(--diui-line);
+  background: transparent;
+  color: var(--diui-ink-2);
   font-size: 12px;
   font-weight: 500;
-  padding: 4px 11px;
+  padding: 3.5px 11px;
   border-radius: 9999px;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+[data-diui-skin="linear"] .diui-chip {
+  border-radius: 7px;
 }
 
 .diui-chip:hover {
-  background: color-mix(in srgb, var(--diui-text) 10%, transparent);
-  color: var(--diui-text);
+  color: var(--diui-ink);
+  border-color: var(--diui-line-strong);
 }
 
 .diui-chip.is-active {
-  background: color-mix(in srgb, var(--diui-primary) 14%, transparent);
-  color: var(--diui-primary);
-  border-color: color-mix(in srgb, var(--diui-primary) 34%, transparent);
+  background: var(--diui-accent);
+  color: var(--diui-accent-fg);
+  border-color: var(--diui-accent);
 }
 
 /* Grids */
 .diui-grid {
   display: grid;
-  gap: 10px;
+  gap: 12px;
   min-width: 0;
 }
 
@@ -184,7 +290,7 @@
 .diui-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .diui-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
-/* Soft inner Tactile Card (lighter border, no heavy nested shadow) */
+/* Quiet comparison/overview cards use clean vertical dividers or subtle borders */
 .diui-card {
   appearance: none;
   display: flex;
@@ -192,32 +298,40 @@
   gap: 8px;
   width: 100%;
   min-width: 0;
-  padding: 13px 15px;
-  border-radius: 15px;
-  background: var(--diui-bg-card);
-  border: 1px solid var(--diui-border-soft);
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--diui-surface);
+  border: 1px solid transparent;
   text-align: left;
   cursor: pointer;
-  transition: transform 180ms var(--diui-ease),
-              border-color 160ms ease,
-              background-color 160ms ease,
-              box-shadow 180ms ease;
+  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
 }
 
 .diui-card:hover {
-  transform: translateY(-1px);
-  border-color: var(--diui-border);
-  box-shadow: var(--diui-shadow-lift);
+  border-color: var(--diui-line-strong);
 }
 
 .diui-card.is-selected {
-  background: color-mix(in srgb, var(--diui-primary) 7%, var(--diui-bg-card));
-  border-color: color-mix(in srgb, var(--diui-primary) 48%, transparent);
+  background: var(--diui-surface-elev);
+  border-color: var(--diui-accent);
+  box-shadow: 0 2px 10px -6px rgba(0, 0, 0, 0.14);
+}
+
+[data-diui-skin="linear"] .diui-card {
+  border-radius: 10px;
+  border: 1px solid var(--diui-line);
+  background: var(--diui-surface);
+}
+
+[data-diui-skin="linear"] .diui-card.is-selected {
+  background: var(--diui-surface-elev);
+  border-color: var(--diui-accent);
+  box-shadow: 0 0 0 1px var(--diui-accent);
 }
 
 .diui-card-head {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 8px;
   min-width: 0;
@@ -225,38 +339,46 @@
 
 .diui-card-title {
   font-size: 14.5px;
-  font-weight: 650;
+  font-weight: 600;
   line-height: 1.35;
-  color: var(--diui-text);
+  color: var(--diui-ink);
 }
 
 .diui-card-sub {
   margin: 0;
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--diui-text-muted);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--diui-ink-2);
 }
 
 .diui-metric-row {
   display: flex;
   align-items: baseline;
-  gap: 5px;
+  gap: 6px;
+  flex-wrap: wrap;
 }
 
 .diui-metric-big {
-  font-size: 23px;
-  font-weight: 700;
+  font-size: 29px;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
-  letter-spacing: -0.015em;
-  color: var(--diui-text);
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+  color: var(--diui-ink);
+}
+
+[data-diui-skin="linear"] .diui-metric-big {
+  font-family: var(--diui-mono);
+  font-size: 27px;
+  letter-spacing: -0.04em;
 }
 
 .diui-metric-unit {
-  font-size: 12.5px;
-  color: var(--diui-text-muted);
+  font-size: 12px;
+  color: var(--diui-ink-3);
 }
 
-/* Semantic Pills */
+/* Minimal Semantic Pills */
 .diui-pills {
   display: flex;
   flex-wrap: wrap;
@@ -265,9 +387,12 @@
 }
 
 .diui-pill {
-  font-size: 11.5px;
-  font-weight: 500;
-  padding: 2px 9px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 550;
+  padding: 2px 8px;
   border-radius: 9999px;
   white-space: nowrap;
   max-width: 100%;
@@ -275,97 +400,148 @@
   text-overflow: ellipsis;
 }
 
+[data-diui-skin="linear"] .diui-pill {
+  border-radius: 6px;
+}
+
 .diui-pill-success {
-  color: var(--diui-success);
-  background: color-mix(in srgb, var(--diui-success) 13%, transparent);
+  color: var(--diui-ok);
+  background: color-mix(in srgb, var(--diui-ok) 11%, transparent);
 }
 
 .diui-pill-warning {
-  color: var(--diui-warning);
-  background: color-mix(in srgb, var(--diui-warning) 14%, transparent);
+  color: var(--diui-warn);
+  background: color-mix(in srgb, var(--diui-warn) 11%, transparent);
 }
 
 .diui-pill-primary {
-  color: var(--diui-primary);
-  background: color-mix(in srgb, var(--diui-primary) 13%, transparent);
+  color: var(--diui-accent);
+  background: color-mix(in srgb, var(--diui-accent) 10%, transparent);
 }
 
 .diui-pill-danger {
   color: var(--diui-danger);
-  background: color-mix(in srgb, var(--diui-danger) 13%, transparent);
+  background: color-mix(in srgb, var(--diui-danger) 11%, transparent);
 }
 
 .diui-pill-muted {
-  color: var(--diui-text-muted);
-  background: color-mix(in srgb, var(--diui-text) 6%, transparent);
+  color: var(--diui-ink-3);
+  background: color-mix(in srgb, var(--diui-ink) 5%, transparent);
 }
 
-/* Bar Track */
+/* Razor-sharp 4px hairline bar */
 .diui-bar-track {
-  height: 7px;
+  height: 4px;
   width: 100%;
   border-radius: 9999px;
   overflow: hidden;
-  background: color-mix(in srgb, var(--diui-text) 8%, transparent);
+  background: var(--diui-line);
 }
 
 .diui-bar-fill {
   height: 100%;
   border-radius: 9999px;
-  background: color-mix(in srgb, var(--diui-text) 28%, transparent);
-  transition: width 220ms var(--diui-ease), background-color 180ms ease;
+  background: var(--diui-ink-3);
+  opacity: 0.42;
+  transition: width 260ms var(--diui-ease), background-color 180ms ease;
 }
 
-.diui-bar-fill.is-success { background: var(--diui-success); }
-.diui-bar-fill.is-primary { background: var(--diui-primary); }
-.diui-bar-fill.is-warning { background: var(--diui-warning); }
+.diui-bar-fill.is-success { background: var(--diui-ok); opacity: 1; }
+.diui-bar-fill.is-primary { background: var(--diui-accent); opacity: 1; }
+.diui-bar-fill.is-warning { background: var(--diui-warn); opacity: 1; }
 
-/* Controls (Calculator) */
+/* Custom Tactile Sliders (Calculator) */
 .diui-controls {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 12px 18px;
-  padding: 12px 14px;
-  border-radius: 15px;
-  background: var(--diui-bg-card);
-  border: 1px solid var(--diui-border-soft);
+  gap: 16px 24px;
+  padding: 4px 0 8px;
+  border: none;
+  background: transparent;
+}
+
+[data-diui-skin="linear"] .diui-controls {
+  padding: 13px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--diui-line);
+  background: var(--diui-surface);
 }
 
 .diui-control-item {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 7px;
   min-width: 0;
 }
 
 .diui-control-top {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
   gap: 8px;
 }
 
 .diui-control-label {
-  font-size: 13px;
-  color: var(--diui-text-muted);
+  font-size: 12.5px;
+  color: var(--diui-ink-2);
 }
 
 .diui-control-val {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
-  padding: 1px 9px;
-  border-radius: 9999px;
-  color: var(--diui-primary);
-  background: color-mix(in srgb, var(--diui-primary) 12%, transparent);
+  color: var(--diui-ink);
   white-space: nowrap;
 }
 
+[data-diui-skin="linear"] .diui-control-val {
+  font-family: var(--diui-mono);
+  font-size: 12.5px;
+}
+
 .diui-slider {
+  --pct: 50%;
+  -webkit-appearance: none;
+  appearance: none;
   width: 100%;
-  accent-color: var(--diui-primary);
+  height: 3px;
+  border-radius: 9999px;
+  background: linear-gradient(
+    to right,
+    var(--diui-accent) 0%,
+    var(--diui-accent) var(--pct),
+    var(--diui-line-strong) var(--pct),
+    var(--diui-line-strong) 100%
+  );
+  outline: none;
   cursor: pointer;
-  margin: 2px 0;
+  margin: 7px 0;
+}
+
+.diui-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--diui-surface-elev);
+  border: 1.5px solid var(--diui-accent);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+  transition: transform 140ms ease, box-shadow 140ms ease;
+}
+
+.diui-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+}
+
+.diui-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--diui-surface-elev);
+  border: 1.5px solid var(--diui-accent);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
 }
 
 .diui-toggle-row {
@@ -377,77 +553,93 @@
 
 .diui-toggle {
   appearance: none;
-  border: 1px solid var(--diui-border-soft);
-  background: color-mix(in srgb, var(--diui-text) 6%, transparent);
-  color: var(--diui-text-muted);
+  border: 1px solid var(--diui-line-strong);
+  background: transparent;
+  color: var(--diui-ink-2);
   font-size: 12px;
   font-weight: 500;
-  padding: 4px 12px;
+  padding: 3.5px 11px;
   border-radius: 9999px;
   cursor: pointer;
-  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+[data-diui-skin="linear"] .diui-toggle {
+  border-radius: 6px;
 }
 
 .diui-toggle.is-on {
-  background: color-mix(in srgb, var(--diui-success) 15%, transparent);
-  color: var(--diui-success);
-  border-color: color-mix(in srgb, var(--diui-success) 38%, transparent);
+  background: color-mix(in srgb, var(--diui-ok) 13%, transparent);
+  color: var(--diui-ok);
+  border-color: color-mix(in srgb, var(--diui-ok) 40%, transparent);
 }
 
-/* Checklist */
+/* Checklist — clean hairline rows */
 .diui-checklist {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 0;
+  border-top: 1px solid var(--diui-line);
+}
+
+[data-diui-skin="linear"] .diui-checklist {
+  gap: 6px;
+  border-top: none;
 }
 
 .diui-check-item {
   display: flex;
   align-items: flex-start;
   gap: 11px;
-  padding: 11px 14px;
-  border-radius: 14px;
-  background: var(--diui-bg-card);
-  border: 1px solid var(--diui-border-soft);
+  padding: 11px 4px;
+  border-bottom: 1px solid var(--diui-line);
+  background: transparent;
   cursor: pointer;
-  transition: border-color 160ms ease, background-color 160ms ease;
+  transition: background-color 140ms ease, border-color 140ms ease;
 }
 
 .diui-check-item:hover {
-  border-color: color-mix(in srgb, var(--diui-primary) 34%, transparent);
+  background: color-mix(in srgb, var(--diui-ink) 2.2%, transparent);
 }
 
-.diui-check-item.is-done {
-  background: color-mix(in srgb, var(--diui-success) 6%, var(--diui-bg-card));
-  border-color: color-mix(in srgb, var(--diui-success) 30%, transparent);
+[data-diui-skin="linear"] .diui-check-item {
+  padding: 10px 13px;
+  border-radius: 9px;
+  border: 1px solid var(--diui-line);
+  background: var(--diui-surface);
+}
+
+[data-diui-skin="linear"] .diui-check-item.is-done {
+  border-color: color-mix(in srgb, var(--diui-ok) 35%, transparent);
+  background: color-mix(in srgb, var(--diui-ok) 5%, var(--diui-surface-elev));
 }
 
 .diui-check-box {
-  width: 19px;
-  height: 19px;
-  border-radius: 6px;
-  border: 1.5px solid color-mix(in srgb, var(--diui-text) 26%, transparent);
+  width: 17px;
+  height: 17px;
+  border-radius: 5px;
+  border: 1.5px solid var(--diui-line-strong);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  margin-top: 2px;
-  font-size: 11.5px;
+  margin-top: 3px;
+  font-size: 11px;
   font-weight: 700;
   color: transparent;
-  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
 }
 
 .diui-check-item.is-done .diui-check-box {
-  background: var(--diui-success);
-  border-color: var(--diui-success);
+  background: var(--diui-ok);
+  border-color: var(--diui-ok);
   color: #ffffff;
 }
 
 .diui-check-body {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
   min-width: 0;
   flex: 1;
 }
@@ -460,19 +652,19 @@
 }
 
 .diui-check-title {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--diui-text);
+  font-size: 13.5px;
+  font-weight: 550;
+  color: var(--diui-ink);
 }
 
 .diui-check-item.is-done .diui-check-title {
   text-decoration: line-through;
-  color: var(--diui-text-muted);
+  color: var(--diui-ink-3);
 }
 
 .diui-check-detail {
-  font-size: 13px;
-  color: var(--diui-text-muted);
+  font-size: 12.5px;
+  color: var(--diui-ink-2);
   word-break: break-word;
 }
 
@@ -480,17 +672,17 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-top: 2px;
+  margin-top: 3px;
   max-width: 100%;
 }
 
 .diui-cmd {
-  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-family: var(--diui-mono);
   font-size: 12px;
   padding: 2px 8px;
-  border-radius: 7px;
-  background: color-mix(in srgb, var(--diui-text) 6%, transparent);
-  color: var(--diui-text);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--diui-ink) 5.5%, transparent);
+  color: var(--diui-ink);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -499,29 +691,32 @@
 
 .diui-copy-btn {
   appearance: none;
-  border: 1px solid var(--diui-border-soft);
+  border: 1px solid var(--diui-line);
   background: transparent;
-  color: var(--diui-text-muted);
-  font-size: 11.5px;
-  padding: 2px 9px;
+  color: var(--diui-ink-2);
+  font-size: 11px;
+  padding: 2px 8px;
   border-radius: 9999px;
   cursor: pointer;
   white-space: nowrap;
   flex-shrink: 0;
 }
 
+[data-diui-skin="linear"] .diui-copy-btn {
+  border-radius: 6px;
+}
+
 .diui-copy-btn:hover {
-  color: var(--diui-primary);
-  border-color: color-mix(in srgb, var(--diui-primary) 42%, transparent);
+  color: var(--diui-ink);
+  border-color: var(--diui-line-strong);
 }
 
 .diui-copy-btn.is-copied {
-  color: var(--diui-success);
-  border-color: color-mix(in srgb, var(--diui-success) 42%, transparent);
-  background: color-mix(in srgb, var(--diui-success) 10%, transparent);
+  color: var(--diui-ok);
+  border-color: color-mix(in srgb, var(--diui-ok) 40%, transparent);
 }
 
-/* Metrics */
+/* Metrics — restrained hairline list */
 .diui-metrics {
   display: flex;
   flex-direction: column;
@@ -535,22 +730,25 @@
   gap: 7px;
   width: 100%;
   padding: 11px 14px;
-  border-radius: 14px;
-  background: var(--diui-bg-card);
-  border: 1px solid var(--diui-border-soft);
+  border-radius: 10px;
+  background: var(--diui-surface);
+  border: 1px solid transparent;
   text-align: left;
   cursor: pointer;
-  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 180ms ease;
+  transition: border-color 150ms ease, background-color 150ms ease;
 }
 
 .diui-metric-item:hover {
-  border-color: var(--diui-border);
-  box-shadow: var(--diui-shadow-lift);
+  border-color: var(--diui-line-strong);
 }
 
 .diui-metric-item.is-selected {
-  background: color-mix(in srgb, var(--diui-primary) 7%, var(--diui-bg-card));
-  border-color: color-mix(in srgb, var(--diui-primary) 46%, transparent);
+  background: var(--diui-surface-elev);
+  border-color: var(--diui-accent);
+}
+
+[data-diui-skin="linear"] .diui-metric-item {
+  border-color: var(--diui-line);
 }
 
 .diui-metric-item-top {
@@ -568,34 +766,48 @@
 }
 
 .diui-metric-name {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--diui-text);
+  font-size: 13.5px;
+  font-weight: 550;
+  color: var(--diui-ink);
 }
 
 .diui-metric-value {
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 650;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-  color: var(--diui-text);
+  color: var(--diui-ink);
+}
+
+[data-diui-skin="linear"] .diui-metric-value {
+  font-family: var(--diui-mono);
 }
 
 .diui-metric-note {
-  font-size: 12.5px;
-  color: var(--diui-text-muted);
+  font-size: 12px;
+  color: var(--diui-ink-3);
 }
 
-/* Interactive SVG Flowchart (ui-flow v0.2) */
+/* =========================================================================
+   Interactive SVG Flowchart (Restrained Studio Anatomy)
+   ========================================================================= */
 .diui-flow-stage {
   display: flex;
   justify-content: center;
   align-items: center;
   width: 100%;
-  padding: 6px 4px;
-  border-radius: 14px;
-  background: color-mix(in srgb, var(--diui-bg-card) 65%, transparent);
+  padding: 6px 0;
+  border-radius: 10px;
+  background: transparent;
   overflow-x: auto;
+}
+
+[data-diui-skin="linear"] .diui-flow-stage {
+  padding: 12px 6px;
+  background-color: var(--diui-surface);
+  background-image: radial-gradient(var(--diui-line-strong) 0.9px, transparent 0.9px);
+  background-size: 16px 16px;
+  border: 1px solid var(--diui-line);
 }
 
 .diui-flow-svg {
@@ -609,20 +821,22 @@
 }
 
 .diui-svg-group-rect {
-  fill: color-mix(in srgb, var(--diui-text) 2.6%, transparent);
-  stroke: color-mix(in srgb, var(--diui-text) 16%, transparent);
-  stroke-width: 1.25;
-  stroke-dasharray: 5 4;
+  fill: transparent;
+  stroke: var(--diui-line-strong);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
 }
 
 .diui-svg-group-pill {
-  fill: color-mix(in srgb, var(--diui-text) 8%, var(--diui-bg-card));
+  fill: var(--diui-ko);
 }
 
 .diui-svg-group-text {
-  font-size: 12px;
+  font-family: var(--diui-mono);
+  font-size: 10.5px;
   font-weight: 600;
-  fill: var(--diui-text-muted);
+  fill: var(--diui-ink-3);
+  letter-spacing: 0.03em;
 }
 
 .diui-svg-edge {
@@ -630,71 +844,67 @@
 }
 
 .diui-svg-edge.is-dim {
-  opacity: 0.25;
+  opacity: 0.22;
 }
 
 .diui-svg-edge-path {
-  stroke: color-mix(in srgb, var(--diui-text) 34%, transparent);
-  stroke-width: 1.75;
+  stroke: var(--diui-line-strong);
+  stroke-width: 1.3;
   stroke-linecap: round;
   stroke-linejoin: round;
   transition: stroke 180ms ease, stroke-width 180ms ease;
 }
 
 .diui-svg-edge.is-back .diui-svg-edge-path {
-  stroke-dasharray: 6 4;
+  stroke-dasharray: 4 4;
 }
 
 .diui-svg-edge.is-active .diui-svg-edge-path {
-  stroke: var(--diui-primary);
-  stroke-width: 2.3;
+  stroke: var(--diui-accent);
+  stroke-width: 1.9;
   stroke-dasharray: none;
 }
 
 .diui-svg-edge-flow {
-  stroke: color-mix(in srgb, #ffffff 80%, var(--diui-primary));
-  stroke-width: 2.2;
-  stroke-dasharray: 7 14;
+  stroke: var(--diui-accent);
+  stroke-width: 2;
+  stroke-dasharray: 5 12;
   stroke-linecap: round;
   animation: diuiFlowDash 1.1s linear infinite;
   pointer-events: none;
 }
 
 @keyframes diuiFlowDash {
-  from { stroke-dashoffset: 21; }
+  from { stroke-dashoffset: 17; }
   to { stroke-dashoffset: 0; }
 }
 
 .diui-svg-arrow-head {
-  fill: color-mix(in srgb, var(--diui-text) 42%, transparent);
+  fill: var(--diui-line-strong);
 }
 
 .diui-svg-arrow-head.is-active {
-  fill: var(--diui-primary);
+  fill: var(--diui-accent);
 }
 
-.diui-svg-edge-pill {
-  fill: var(--diui-bg-card);
-  stroke: var(--diui-border);
-  stroke-width: 1;
-}
-
-.diui-svg-edge.is-active .diui-svg-edge-pill {
-  fill: color-mix(in srgb, var(--diui-primary) 10%, var(--diui-bg-card));
-  stroke: color-mix(in srgb, var(--diui-primary) 42%, transparent);
+/* Frameless edge label knockout */
+.diui-svg-edge-ko {
+  fill: var(--diui-ko);
 }
 
 .diui-svg-edge-text {
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 500;
-  fill: var(--diui-text-muted);
+  fill: var(--diui-ink-3);
+  transition: fill 180ms ease;
 }
 
 .diui-svg-edge.is-active .diui-svg-edge-text {
-  fill: var(--diui-primary);
+  fill: var(--diui-ink);
   font-weight: 600;
 }
 
+/* Nodes */
 .diui-svg-node {
   cursor: pointer;
   outline: none;
@@ -702,93 +912,99 @@
 }
 
 .diui-svg-node.is-dim {
-  opacity: 0.34;
+  opacity: 0.3;
 }
 
 .diui-svg-node-rect {
-  stroke-width: 1.5;
-  transition: stroke-width 150ms ease, filter 180ms ease;
+  fill: var(--diui-surface-elev);
+  stroke: var(--diui-line);
+  stroke-width: 1;
+  filter: drop-shadow(0 2px 10px rgba(0, 0, 0, 0.045));
+  transition: stroke 160ms ease, stroke-width 150ms ease, filter 180ms ease;
+}
+
+[data-diui-skin="linear"] .diui-svg-node-rect {
+  rx: 8;
+  ry: 8;
+  stroke: var(--diui-line-strong);
+  filter: none;
 }
 
 .diui-svg-node:hover .diui-svg-node-rect,
 .diui-svg-node:focus-visible .diui-svg-node-rect {
-  stroke-width: 2.2;
-  filter: drop-shadow(0 4px 10px color-mix(in srgb, var(--diui-text) 14%, transparent));
+  stroke: var(--diui-line-strong);
+  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.08));
 }
 
 .diui-svg-node.is-selected .diui-svg-node-rect {
-  stroke: var(--diui-primary);
-  stroke-width: 2.5;
-  filter: drop-shadow(0 0 0 2px color-mix(in srgb, var(--diui-primary) 26%, transparent));
+  stroke: var(--diui-accent);
+  stroke-width: 1.6;
+}
+
+/* Quiet shows 6px semantic dot; Linear shows 3.5px left stripe */
+.diui-svg-node-stripe {
+  display: none;
+}
+
+.diui-svg-node-dot {
+  display: block;
+}
+
+[data-diui-skin="linear"] .diui-svg-node-stripe {
+  display: block;
+}
+
+[data-diui-skin="linear"] .diui-svg-node-dot {
+  display: none;
 }
 
 .diui-svg-node-title {
-  font-size: 15px;
-  font-weight: 650;
+  font-size: 14.5px;
+  font-weight: 600;
+  fill: var(--diui-ink);
+  pointer-events: none;
+}
+
+.diui-svg-node-idx {
+  font-family: var(--diui-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  fill: var(--diui-ink-3);
   pointer-events: none;
 }
 
 .diui-svg-node-sub {
-  font-size: 12.5px;
-  opacity: 0.86;
+  font-size: 12px;
+  fill: var(--diui-ink-2);
   pointer-events: none;
 }
 
-/* Soft semantic node tones (automatic light/dark legibility via color-mix) */
-.diui-svg-tone-cool .diui-svg-node-rect {
-  fill: color-mix(in srgb, #3b82f6 14%, var(--diui-bg-card));
-  stroke: color-mix(in srgb, #3b82f6 42%, transparent);
-}
-.diui-svg-tone-cool .diui-svg-node-title,
-.diui-svg-tone-cool .diui-svg-node-sub {
-  fill: color-mix(in srgb, #1d4ed8 72%, var(--diui-text));
-}
-
-.diui-svg-tone-warm .diui-svg-node-rect {
-  fill: color-mix(in srgb, #f97316 14%, var(--diui-bg-card));
-  stroke: color-mix(in srgb, #f97316 44%, transparent);
-}
-.diui-svg-tone-warm .diui-svg-node-title,
-.diui-svg-tone-warm .diui-svg-node-sub {
-  fill: color-mix(in srgb, #c2410c 72%, var(--diui-text));
-}
-
-.diui-svg-tone-hot .diui-svg-node-rect {
-  fill: color-mix(in srgb, #ef4444 13%, var(--diui-bg-card));
-  stroke: color-mix(in srgb, #ef4444 42%, transparent);
-}
-.diui-svg-tone-hot .diui-svg-node-title,
-.diui-svg-tone-hot .diui-svg-node-sub {
-  fill: color-mix(in srgb, #b91c1c 72%, var(--diui-text));
-}
-
-.diui-svg-tone-ok .diui-svg-node-rect {
-  fill: color-mix(in srgb, #10b981 14%, var(--diui-bg-card));
-  stroke: color-mix(in srgb, #10b981 42%, transparent);
-}
-.diui-svg-tone-ok .diui-svg-node-title,
-.diui-svg-tone-ok .diui-svg-node-sub {
-  fill: color-mix(in srgb, #047857 72%, var(--diui-text));
-}
-
-.diui-svg-tone-ctrl .diui-svg-node-rect {
-  fill: color-mix(in srgb, #f59e0b 15%, var(--diui-bg-card));
-  stroke: color-mix(in srgb, #f59e0b 44%, transparent);
-}
-.diui-svg-tone-ctrl .diui-svg-node-title,
-.diui-svg-tone-ctrl .diui-svg-node-sub {
-  fill: color-mix(in srgb, #b45309 72%, var(--diui-text));
-}
+/* restrained tone markers (dot & left stripe ONLY — never rainbow node backgrounds) */
+.diui-svg-tone-cool .diui-svg-node-dot,
+.diui-svg-tone-cool .diui-svg-node-stripe { fill: var(--diui-dot-cool); }
+.diui-svg-tone-warm .diui-svg-node-dot,
+.diui-svg-tone-warm .diui-svg-node-stripe { fill: var(--diui-dot-warm); }
+.diui-svg-tone-hot .diui-svg-node-dot,
+.diui-svg-tone-hot .diui-svg-node-stripe { fill: var(--diui-dot-hot); }
+.diui-svg-tone-ok .diui-svg-node-dot,
+.diui-svg-tone-ok .diui-svg-node-stripe { fill: var(--diui-dot-ok); }
+.diui-svg-tone-ctrl .diui-svg-node-dot,
+.diui-svg-tone-ctrl .diui-svg-node-stripe { fill: var(--diui-dot-ctrl); }
 
 /* Custom inline SVG Diagram Card (ui-svg) */
 .diui-svg-stage {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 10px;
-  border-radius: 14px;
-  background: var(--diui-bg-card);
-  border: 1px solid var(--diui-border-soft);
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--diui-surface);
+  border: 1px solid transparent;
+}
+
+[data-diui-skin="linear"] .diui-svg-stage {
+  border-radius: 10px;
+  border-color: var(--diui-line);
 }
 
 .diui-svg-canvas {
@@ -807,17 +1023,28 @@
   max-height: 440px;
 }
 
+.diui-svg-caption {
+  margin: 0;
+  font-size: 12px;
+  color: var(--diui-ink-3);
+  text-align: center;
+}
+
+.diui-svg-pending {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.diui-svg-pending-label {
+  font-size: 12px;
+  color: var(--diui-ink-3);
+  text-align: center;
+}
+
 /* Fullscreen Diagram Lightbox */
 .diui-lightbox-backdrop {
-  --diui-surface: color-mix(in srgb, var(--dsw-alias-bg-layer-2, #f8fafc) 96%, #fff8f0 4%);
-  --diui-bg-card: var(--dsw-alias-bg-layer-1, #ffffff);
-  --diui-bg-bar: color-mix(in srgb, var(--dsw-alias-label-primary, #111827) 2.6%, var(--diui-surface));
-  --diui-text: var(--dsw-alias-label-primary, #111827);
-  --diui-text-muted: var(--dsw-alias-label-secondary, #64748b);
-  --diui-border: var(--dsw-alias-border-l2, rgba(15, 23, 42, 0.14));
-  --diui-border-soft: color-mix(in srgb, var(--diui-text) 9%, transparent);
-  --diui-primary: var(--dsw-alias-brand-primary, #2563eb);
-
   position: fixed;
   inset: 0;
   z-index: 2000;
@@ -825,8 +1052,8 @@
   align-items: center;
   justify-content: center;
   padding: 20px;
-  background: rgba(15, 23, 42, 0.56);
-  backdrop-filter: blur(4px);
+  background: rgba(12, 13, 16, 0.56);
+  backdrop-filter: blur(5px);
 }
 
 .diui-lightbox-dialog {
@@ -834,12 +1061,16 @@
   flex-direction: column;
   width: min(94vw, 1240px);
   max-height: 92vh;
-  border-radius: 20px;
-  border: 1px solid var(--diui-border);
-  background: var(--diui-surface);
-  color: var(--diui-text);
-  box-shadow: 0 24px 64px -18px rgba(15, 23, 42, 0.42);
+  border-radius: 18px;
+  border: 1px solid var(--diui-line);
+  background: var(--diui-surface-elev);
+  color: var(--diui-ink);
+  box-shadow: 0 24px 64px -18px rgba(0, 0, 0, 0.45);
   overflow: hidden;
+}
+
+.diui-lightbox-backdrop[data-diui-skin="linear"] .diui-lightbox-dialog {
+  border-radius: 14px;
 }
 
 .diui-lightbox-header {
@@ -849,8 +1080,8 @@
   justify-content: space-between;
   gap: 8px 14px;
   padding: 12px 16px;
-  border-bottom: 1px solid var(--diui-border-soft);
-  background: color-mix(in srgb, var(--diui-bg-card) 60%, transparent);
+  border-bottom: 1px solid var(--diui-line);
+  background: var(--diui-surface-elev);
   flex-shrink: 0;
 }
 
@@ -862,17 +1093,17 @@
 }
 
 .diui-lightbox-tools .diui-chip:disabled {
-  opacity: 0.4;
+  opacity: 0.35;
   cursor: not-allowed;
 }
 
 .diui-lightbox-zoom-val {
   min-width: 44px;
   text-align: center;
-  font-size: 12px;
+  font-family: var(--diui-mono);
+  font-size: 11.5px;
   font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  color: var(--diui-text-muted);
+  color: var(--diui-ink-2);
 }
 
 .diui-lightbox-close {
@@ -882,11 +1113,17 @@
 .diui-lightbox-body {
   flex: 1 1 auto;
   overflow: auto;
-  padding: 20px;
-  background: var(--diui-bg-card);
+  padding: 24px;
+  background: var(--diui-surface-elev);
   display: flex;
   align-items: flex-start;
   justify-content: center;
+}
+
+.diui-lightbox-backdrop[data-diui-skin="linear"] .diui-lightbox-body {
+  background-color: var(--diui-surface);
+  background-image: radial-gradient(var(--diui-line-strong) 0.9px, transparent 0.9px);
+  background-size: 16px 16px;
 }
 
 .diui-lightbox-stage {
@@ -908,50 +1145,30 @@
 
 .diui-lightbox-caption {
   padding: 10px 16px;
-  border-top: 1px solid var(--diui-border-soft);
-  background: var(--diui-bg-bar);
-  font-size: 13px;
-  color: var(--diui-text-muted);
+  border-top: 1px solid var(--diui-line);
+  font-size: 12.5px;
+  color: var(--diui-ink-2);
   text-align: center;
   flex-shrink: 0;
 }
 
-.diui-svg-caption {
-  margin: 0;
-  font-size: 12.5px;
-  color: var(--diui-text-muted);
-  text-align: center;
-}
-
-.diui-svg-pending {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  align-items: stretch;
-}
-
-.diui-svg-pending-label {
-  font-size: 12.5px;
-  color: var(--diui-text-muted);
-  text-align: center;
-}
-
-/* Integrated Footer */
+/* Integrated Minimal Footer (no grey bar sandwich) */
 .diui-footer {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px 12px;
-  padding: 9px 16px;
-  min-height: 44px;
-  border-top: 1px solid var(--diui-border-soft);
-  background: var(--diui-bg-bar);
+  margin-top: 12px;
+  padding: 0;
+  min-height: 28px;
+  border: none;
+  background: transparent;
 }
 
 .diui-summary {
-  font-size: 12.5px;
-  color: var(--diui-text-muted);
+  font-size: 12px;
+  color: var(--diui-ink-3);
   font-variant-numeric: tabular-nums;
   min-width: 0;
   overflow: hidden;
@@ -961,66 +1178,69 @@
 }
 
 .diui-summary.is-ok {
-  color: var(--diui-success);
+  color: var(--diui-ok);
 }
 
 .diui-footer-actions {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 12px;
   flex-shrink: 0;
 }
 
 .diui-btn {
   appearance: none;
-  border: 1px solid transparent;
+  border: none;
+  background: transparent;
   font-size: 12px;
-  font-weight: 500;
-  padding: 5px 13px;
-  border-radius: 9999px;
+  font-weight: 550;
+  padding: 3px 0;
+  border-radius: 6px;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 160ms ease, color 160ms ease;
+  transition: opacity 150ms ease, color 150ms ease, transform 150ms ease;
 }
 
 .diui-btn-ghost {
-  background: color-mix(in srgb, var(--diui-text) 7%, transparent);
-  color: var(--diui-text);
+  color: var(--diui-ink-3);
 }
 
 .diui-btn-ghost:hover {
-  background: color-mix(in srgb, var(--diui-text) 12%, transparent);
+  color: var(--diui-ink);
 }
 
 .diui-btn-primary {
-  background: color-mix(in srgb, var(--diui-primary) 15%, transparent);
-  color: var(--diui-primary);
+  color: var(--diui-ink);
+}
+
+[data-diui-skin="linear"] .diui-btn-primary {
+  color: var(--diui-accent);
 }
 
 .diui-btn-primary:hover {
-  background: color-mix(in srgb, var(--diui-primary) 24%, transparent);
+  opacity: 0.78;
+  transform: translateX(1.5px);
 }
 
 .diui-btn.is-done {
-  background: color-mix(in srgb, var(--diui-success) 16%, transparent);
-  color: var(--diui-success);
+  color: var(--diui-ok);
 }
 
 /* Loading Skeleton */
 .diui-skeleton {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: 12px;
 }
 
 .diui-skeleton-card {
-  height: 80px;
-  border-radius: 14px;
+  height: 76px;
+  border-radius: 12px;
   background: linear-gradient(
     90deg,
-    color-mix(in srgb, var(--diui-text) 5%, transparent) 25%,
-    color-mix(in srgb, var(--diui-text) 10%, transparent) 50%,
-    color-mix(in srgb, var(--diui-text) 5%, transparent) 75%
+    color-mix(in srgb, var(--diui-ink) 4%, transparent) 25%,
+    color-mix(in srgb, var(--diui-ink) 8%, transparent) 50%,
+    color-mix(in srgb, var(--diui-ink) 4%, transparent) 75%
   );
   background-size: 200% 100%;
   animation: diuiShimmer 1.3s ease infinite;
@@ -1031,7 +1251,7 @@
   100% { background-position: -200% 0; }
 }
 
-/* Composer toggle button */
+/* Composer toggle buttons (Prompt & Skin) */
 .diui-prompt-toggle {
   width: 28px;
   height: 28px;
@@ -1074,7 +1294,7 @@
   pointer-events: none;
   border-radius: 8px;
   padding: 4px 8px;
-  font-size: 12.5px;
+  font-size: 12px;
   line-height: 1.4;
   position: fixed;
   transform: translate(-50%, -100%);

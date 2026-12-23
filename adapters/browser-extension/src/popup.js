@@ -7,10 +7,18 @@ import {
 /* global chrome */
 
 const toggleEl = document.getElementById('toggle-enabled');
+const skinButtons = Array.from(document.querySelectorAll('[data-skin]'));
 const copyPromptBtn = document.getElementById('copy-prompt');
 const copyMetaBtn = document.getElementById('copy-meta');
 const copyTestBtn = document.getElementById('copy-test');
 const statusEl = document.getElementById('copy-status');
+
+function setActiveSkinBtn(skin) {
+  const norm = skin === 'linear' ? 'linear' : 'quiet';
+  for (const btn of skinButtons) {
+    btn.classList.toggle('is-active', btn.dataset.skin === norm);
+  }
+}
 
 let statusTimer = null;
 
@@ -33,14 +41,24 @@ async function copyText(text, successMsg) {
 }
 
 if (typeof chrome !== 'undefined' && chrome.storage?.local) {
-  chrome.storage.local.get({ enabled: true }, (res) => {
+  chrome.storage.local.get({ enabled: true, skin: 'quiet' }, (res) => {
     toggleEl.checked = res?.enabled !== false;
+    setActiveSkinBtn(res?.skin);
   });
 
   toggleEl.addEventListener('change', () => {
     chrome.storage.local.set({ enabled: toggleEl.checked });
     flash(toggleEl.checked ? '已开启网页卡片渲染' : '已暂停网页卡片渲染');
   });
+
+  for (const btn of skinButtons) {
+    btn.addEventListener('click', () => {
+      const next = btn.dataset.skin === 'linear' ? 'linear' : 'quiet';
+      setActiveSkinBtn(next);
+      chrome.storage.local.set({ skin: next });
+      flash(next === 'linear' ? '已切换：精密仪器' : '已切换：极简留白');
+    });
+  }
 }
 
 copyPromptBtn.addEventListener('click', () => {

@@ -124,9 +124,10 @@ export function CalculatorCard({ data, streaming, inputActions }) {
                 </div>
               );
             }
-            const min = inp.min ?? 0;
-            const max = inp.max ?? 100;
+            const min = Number(inp.min ?? 0);
+            const max = Number(inp.max ?? 100);
             const step = inp.step ?? 1;
+            const pct = max > min ? Math.max(0, Math.min(100, ((Number(state[inp.id]) - min) / (max - min)) * 100)) : 0;
             return (
               <div key={inp.id} className="diui-control-item">
                 <div className="diui-control-top">
@@ -142,6 +143,7 @@ export function CalculatorCard({ data, streaming, inputActions }) {
                   max={max}
                   step={step}
                   value={state[inp.id]}
+                  style={{ '--pct': `${pct}%` }}
                   onChange={(e) =>
                     setOverrides((prev) => ({ ...prev, [inp.id]: Number(e.target.value) }))
                   }

@@ -149,15 +149,31 @@ const extCss = `
 }
 
 .oiui-shadow-root[data-theme="dark"] .diui-widget {
-  --diui-surface: #1e2430;
-  --diui-bg-card: #262e3d;
-  --diui-bg-bar: #191f2a;
+  --diui-surface: #181a1e;
+  --diui-surface-elev: #202328;
+  --diui-ko: #181a1e;
 }
 
 .oiui-shadow-root[data-theme="dark"] .diui-lightbox-backdrop {
-  --diui-surface: #1e2430;
-  --diui-bg-card: #262e3d;
-  --diui-bg-bar: #191f2a;
+  --diui-surface: #181a1e;
+  --diui-surface-elev: #202328;
+  --diui-ko: #202328;
+}
+
+.oiui-shadow-root[data-diui-skin="quiet"] .diui-widget {
+  --diui-ko: #ffffff;
+}
+
+.oiui-shadow-root[data-theme="dark"][data-diui-skin="quiet"] .diui-widget {
+  --diui-ko: #1a1b1e;
+}
+
+.oiui-shadow-root[data-diui-skin="linear"] .diui-widget {
+  --diui-ko: #f4f4f5;
+}
+
+.oiui-shadow-root[data-theme="dark"][data-diui-skin="linear"] .diui-widget {
+  --diui-ko: #181a1e;
 }
 
 .oiui-portal-root {

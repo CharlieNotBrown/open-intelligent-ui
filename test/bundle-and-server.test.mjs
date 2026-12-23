@@ -68,6 +68,49 @@ test('server prompt control handler handles GET/POST and rejects invalid input',
   assert.equal(PROMPT_CONTROL_URL, '/api/dsh-intelligent-ui/prompt');
 });
 
+test('server prompt control handler supports dual-skin GET/POST and rejects invalid skin', async () => {
+  let enabled = true;
+  let skin = 'quiet';
+  const handler = createPromptControlHandler({
+    isEnabled: () => enabled,
+    set: (v) => {
+      enabled = v;
+      return enabled;
+    },
+    getSkin: () => skin,
+    setSkin: (s) => {
+      skin = s;
+      return skin;
+    },
+    persisted: () => true,
+  });
+
+  const getRes = makeRes();
+  await handler({ method: 'GET' }, getRes);
+  assert.equal(getRes.status, 200);
+  assert.deepEqual(JSON.parse(getRes.body), { enabled: true, skin: 'quiet', persisted: true });
+
+  const skinReq = Readable.from([JSON.stringify({ skin: 'linear' })]);
+  skinReq.method = 'POST';
+  const skinRes = makeRes();
+  await handler(skinReq, skinRes);
+  assert.equal(skinRes.status, 200);
+  assert.deepEqual(JSON.parse(skinRes.body), { enabled: true, skin: 'linear' });
+  assert.equal(skin, 'linear');
+
+  const badSkinReq = Readable.from([JSON.stringify({ skin: 'rainbow' })]);
+  badSkinReq.method = 'POST';
+  const badSkinRes = makeRes();
+  await handler(badSkinReq, badSkinRes);
+  assert.equal(badSkinRes.status, 400);
+
+  const emptyReq = Readable.from([JSON.stringify({})]);
+  emptyReq.method = 'POST';
+  const emptyRes = makeRes();
+  await handler(emptyReq, emptyRes);
+  assert.equal(emptyRes.status, 400);
+});
+
 test('server debug handler handles POST/GET, invalid input, and log rotation', async () => {
   const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'diui-debug-'));
   const logPath = path.join(tmpDir, 'debug.log');
@@ -185,10 +228,11 @@ test('built client bundle loads in dsh ModuleLoader and registers both slots', a
   });
 
   assert.deepEqual(Array.from(injected), ['conversation.input.left', 'conversation.chat.node']);
-  assert.equal(registered.length, 2);
+  assert.equal(registered.length, 3);
   assert.equal(registered[0].meta.id, 'intelligent-ui-prompt-toggle');
-  assert.equal(registered[1].meta.key, 'assistant-step');
-  assert.equal(registered[1].meta.priority, -1);
+  assert.equal(registered[1].meta.id, 'intelligent-ui-skin-toggle');
+  assert.equal(registered[2].meta.key, 'assistant-step');
+  assert.equal(registered[2].meta.priority, -1);
 });
 
 test('built server bundle is valid ESM with expected exports', async () => {
