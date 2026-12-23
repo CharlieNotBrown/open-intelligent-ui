@@ -1,124 +1,151 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="Open Intelligent UI Banner">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-label="Open Intelligent UI v0.3.0 Banner">
   <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#fdfaf6"/>
-      <stop offset="55%" stop-color="#f9f5ef"/>
-      <stop offset="100%" stop-color="#f2f6fb"/>
-    </linearGradient>
-    <radialGradient id="glowBlue" cx="85%" cy="22%" r="36%">
-      <stop offset="0%" stop-color="#bfdbfe" stop-opacity="0.55"/>
-      <stop offset="100%" stop-color="#bfdbfe" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glowPeach" cx="14%" cy="88%" r="34%">
-      <stop offset="0%" stop-color="#fed7aa" stop-opacity="0.45"/>
-      <stop offset="100%" stop-color="#fed7aa" stop-opacity="0"/>
-    </radialGradient>
-    <filter id="softShadow" x="-12%" y="-12%" width="124%" height="130%">
-      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#1e293b" flood-opacity="0.08"/>
+    <pattern id="dotGrid" x="0" y="0" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="0.95" fill="#d4d4d8"/>
+    </pattern>
+    <filter id="nodeShadow" x="-10%" y="-14%" width="120%" height="136%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#0f172a" flood-opacity="0.06"/>
     </filter>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#64748b"/>
+    <marker id="arrMuted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#a1a1aa"/>
     </marker>
-    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2563eb"/>
+    <marker id="arrAccent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.4" markerHeight="5.4" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#3b5bdb"/>
     </marker>
   </defs>
 
-  <!-- Outer Card -->
-  <rect x="6" y="6" width="1188" height="328" rx="28" fill="url(#bgGrad)" stroke="#e6ddd1" stroke-width="1.5"/>
-  <rect x="6" y="6" width="1188" height="328" rx="28" fill="url(#glowBlue)"/>
-  <rect x="6" y="6" width="1188" height="328" rx="28" fill="url(#glowPeach)"/>
+  <!-- Clean Neutral Canvas (zero rainbow blobs) -->
+  <rect x="0.75" y="0.75" width="1198.5" height="338.5" rx="20" fill="#ffffff" stroke="#e5e5e5" stroke-width="1.5"/>
 
-  <!-- Subtle Dot Texture on Left -->
-  <g fill="#cbd5e1" opacity="0.32">
-    <circle cx="52" cy="48" r="1.5"/><circle cx="76" cy="48" r="1.5"/><circle cx="100" cy="48" r="1.5"/>
-    <circle cx="52" cy="72" r="1.5"/><circle cx="76" cy="72" r="1.5"/><circle cx="100" cy="72" r="1.5"/>
-  </g>
+  <!-- Subtle Hairline Vertical Divider -->
+  <line x1="654" y1="36" x2="654" y2="304" stroke="#f0f0f0" stroke-width="1"/>
 
-  <!-- Left Content -->
-  <g font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
-    <!-- Top Pill -->
-    <rect x="64" y="54" width="218" height="30" rx="15" fill="#dbeafe" stroke="#93c5fd" stroke-width="1"/>
-    <circle cx="82" cy="69" r="4.5" fill="#2563eb"/>
-    <text x="95" y="74" font-size="13" font-weight="600" fill="#1e3a8a">Quiet · Linear · v0.3.0</text>
+  <!-- Left Column: Typography -->
+  <g font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <!-- Restrained Version Pill -->
+    <rect x="56" y="54" width="178" height="26" rx="13" fill="#f4f4f5" stroke="#e4e4e7" stroke-width="1"/>
+    <circle cx="72" cy="67" r="3.2" fill="#3b5bdb"/>
+    <text x="83" y="71.5" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#3f3f46">v0.3.0 · Quiet &amp; Linear</text>
 
     <!-- Title -->
-    <text x="64" y="138" font-size="52" font-weight="800" fill="#0f172a" letter-spacing="-1">Open Intelligent UI</text>
+    <text x="56" y="136" font-size="50" font-weight="700" fill="#141413" letter-spacing="-1.6">Open Intelligent UI</text>
 
-    <!-- Subtitle -->
-    <text x="64" y="178" font-size="20" font-weight="500" fill="#475569">Inline streaming interactive UI for AI Agent chat streams</text>
-    <text x="64" y="206" font-size="16" font-weight="400" fill="#64748b">边聊边长出可交互卡片、流程图、滑块计算器与矢量示意图</text>
+    <!-- Subtitles -->
+    <text x="56" y="176" font-size="18.5" font-weight="450" fill="#57534e">Inline streaming interactive UI for AI chats &amp; Agents</text>
+    <text x="56" y="204" font-size="15" font-weight="400" fill="#8c8882">边聊边长出克制耐看的流程图、滑块估算与对比组件</text>
 
-    <!-- Platform Pills -->
-    <g transform="translate(64, 232)">
-      <rect x="0" y="0" width="166" height="32" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
-      <text x="83" y="21" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d4ed8">Web Gemini / DeepSeek</text>
+    <!-- Hairline Platform Tags -->
+    <g transform="translate(56, 232)">
+      <rect x="0" y="0" width="166" height="28" rx="7" fill="#fafafa" stroke="#e4e4e7" stroke-width="1"/>
+      <text x="83" y="18.5" text-anchor="middle" font-size="12" font-weight="550" fill="#18181b">Web Gemini / DeepSeek</text>
 
-      <rect x="176" y="0" width="162" height="32" rx="16" fill="#ffffff" stroke="#d6d3d1" stroke-width="1"/>
-      <text x="257" y="21" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0f172a">DeepSeek Harness (dsh)</text>
+      <rect x="174" y="0" width="118" height="28" rx="7" fill="#fafafa" stroke="#e4e4e7" stroke-width="1"/>
+      <text x="233" y="18.5" text-anchor="middle" font-size="12" font-weight="550" fill="#18181b">dsh Native</text>
 
-      <rect x="348" y="0" width="128" height="32" rx="16" fill="#ffffff" stroke="#d6d3d1" stroke-width="1"/>
-      <text x="412" y="21" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0f172a">Antigravity</text>
+      <rect x="300" y="0" width="108" height="28" rx="7" fill="#fafafa" stroke="#e4e4e7" stroke-width="1"/>
+      <text x="354" y="18.5" text-anchor="middle" font-size="12" font-weight="550" fill="#18181b">Antigravity</text>
 
-      <rect x="486" y="0" width="76" height="32" rx="16" fill="#ffffff" stroke="#d6d3d1" stroke-width="1"/>
-      <text x="524" y="21" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0f172a">Pi / SDK</text>
+      <rect x="416" y="0" width="76" height="28" rx="7" fill="#fafafa" stroke="#e4e4e7" stroke-width="1"/>
+      <text x="454" y="18.5" text-anchor="middle" font-size="12" font-weight="550" fill="#18181b">Pi / SDK</text>
     </g>
 
-    <!-- Feature Line -->
-    <text x="64" y="294" font-size="13" font-weight="500" fill="#64748b">✓ Zero extra tool round-trips   ·   ✓ Zero-eval safe engine   ·   ✓ MIT Licensed</text>
+    <!-- Footer Meta -->
+    <text x="56" y="294" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="500" fill="#a1a1aa">Zero JS sandbox  ·  Zero eval  ·  SVG allowlist  ·  MIT</text>
   </g>
 
-  <!-- Right Stylized Interactive UI Mockup -->
-  <g transform="translate(680, 38)" filter="url(#softShadow)" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
-    <!-- Unified Card Container -->
-    <rect x="0" y="0" width="456" height="264" rx="20" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.2"/>
-    <!-- Header -->
-    <path d="M 0 20 A 20 20 0 0 1 20 0 L 436 0 A 20 20 0 0 1 456 20 L 456 44 L 0 44 Z" fill="#f8fafc"/>
-    <line x1="0" y1="44" x2="456" y2="44" stroke="#e2e8f0" stroke-width="1"/>
-    <text x="18" y="27" font-size="13.5" font-weight="700" fill="#0f172a">2×2 循环流程图 · 实时交互</text>
-    <rect x="330" y="11" width="68" height="22" rx="11" fill="#dbeafe"/>
-    <text x="364" y="26" text-anchor="middle" font-size="11" font-weight="600" fill="#1d4ed8">▶ 演示</text>
-    <rect x="404" y="11" width="38" height="22" rx="11" fill="#f1f5f9"/>
-    <text x="423" y="26" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">放大</text>
+  <!-- Right Column: Authentic v0.3.0 Linear Precision Dot-Grid Preview -->
+  <g transform="translate(684, 34)" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <!-- Dot-Grid Frame -->
+    <rect x="0" y="0" width="460" height="272" rx="14" fill="#fafafa" stroke="#e4e4e7" stroke-width="1"/>
+    <rect x="1" y="1" width="458" height="190" rx="13" fill="url(#dotGrid)" opacity="0.65"/>
 
-    <!-- Mini 2x2 Flowchart -->
-    <g transform="translate(26, 60)">
-      <!-- Node 1 -->
-      <rect x="0" y="0" width="166" height="44" rx="11" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.3"/>
-      <text x="83" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">1. 发起请求</text>
-      <text x="83" y="35" text-anchor="middle" font-size="10" fill="#3b82f6">流式 JSON 到达</text>
+    <!-- Minimal Top Meta inside Stage -->
+    <text x="18" y="24" font-size="12" font-weight="600" fill="#0f172a">制冷循环闭环</text>
+    <text x="442" y="24" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10.5" font-weight="500" fill="#868c98">FLOW · 2×2</text>
 
-      <!-- Node 2 -->
-      <rect x="238" y="0" width="166" height="44" rx="11" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.3"/>
-      <text x="321" y="20" text-anchor="middle" font-size="12" font-weight="700" fill="#92400e">2. 容错补全</text>
-      <text x="321" y="35" text-anchor="middle" font-size="10" fill="#b45309">partial-json 解析</text>
+    <!-- 2x2 Flowchart (v0.3.0 neutral nodes + 3.5px left stripe + mono index) -->
+    <g transform="translate(20, 38)">
+      <!-- Connectors -->
+      <line x1="176" y1="28" x2="238" y2="28" stroke="#3b5bdb" stroke-width="1.8" marker-end="url(#arrAccent)"/>
+      <line x1="332" y1="57" x2="332" y2="83" stroke="#a1a1aa" stroke-width="1.3" marker-end="url(#arrMuted)"/>
+      <line x1="244" y1="117" x2="182" y2="117" stroke="#a1a1aa" stroke-width="1.3" marker-end="url(#arrMuted)"/>
+      <line x1="88" y1="88" x2="88" y2="62" stroke="#a1a1aa" stroke-width="1.3" stroke-dasharray="4 4" marker-end="url(#arrMuted)"/>
 
-      <!-- Node 3 -->
-      <rect x="238" y="76" width="166" height="44" rx="11" fill="#ffedd5" stroke="#fdba74" stroke-width="1.3"/>
-      <text x="321" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#9a3412">3. 原地渲染</text>
-      <text x="321" y="111" text-anchor="middle" font-size="10" fill="#c2410c">温和卡片 / SVG 图</text>
+      <!-- Frameless Knockout Edge Labels -->
+      <rect x="187" y="19" width="46" height="17" rx="3" fill="#fafafa"/>
+      <text x="210" y="27.5" text-anchor="middle" dominant-baseline="central" font-size="10" font-weight="600" fill="#3b5bdb">高温气</text>
 
-      <!-- Node 4 -->
-      <rect x="0" y="76" width="166" height="44" rx="11" fill="#dcfce7" stroke="#86efac" stroke-width="1.3"/>
-      <text x="83" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">4. 点击追问</text>
-      <text x="83" y="111" text-anchor="middle" font-size="10" fill="#059669">带参数回传下轮</text>
+      <rect x="309" y="64" width="46" height="16" rx="3" fill="#fafafa"/>
+      <text x="332" y="72" text-anchor="middle" dominant-baseline="central" font-size="10" font-weight="500" fill="#868c98">高压液</text>
 
-      <!-- Arrows -->
-      <line x1="168" y1="22" x2="233" y2="22" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrBlue)"/>
-      <line x1="321" y1="45" x2="321" y2="71" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
-      <line x1="237" y1="98" x2="171" y2="98" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr)"/>
-      <line x1="83" y1="75" x2="83" y2="49" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+      <rect x="185" y="109" width="50" height="16" rx="3" fill="#fafafa"/>
+      <text x="210" y="117" text-anchor="middle" dominant-baseline="central" font-size="10" font-weight="500" fill="#868c98">低温雾</text>
+
+      <rect x="65" y="66" width="46" height="16" rx="3" fill="#fafafa"/>
+      <text x="88" y="74" text-anchor="middle" dominant-baseline="central" font-size="10" font-weight="500" fill="#868c98">回流气</text>
+
+      <!-- Node 01 -->
+      <g filter="url(#nodeShadow)">
+        <rect x="0" y="0" width="176" height="56" rx="8" fill="#ffffff" stroke="#3b5bdb" stroke-width="1.4"/>
+        <rect x="0" y="11" width="3.5" height="34" rx="1.75" fill="#2f6db0"/>
+        <text x="15" y="22" font-size="13" font-weight="650" fill="#0f172a">压缩机</text>
+        <text x="163" y="22" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#868c98">01</text>
+        <text x="15" y="42" font-size="11" fill="#525866">升压升温 · 核心动力</text>
+      </g>
+
+      <!-- Node 02 -->
+      <g transform="translate(244, 0)" filter="url(#nodeShadow)">
+        <rect x="0" y="0" width="176" height="56" rx="8" fill="#ffffff" stroke="#e4e4e7" stroke-width="1"/>
+        <rect x="0" y="11" width="3.5" height="34" rx="1.75" fill="#b0891e"/>
+        <text x="15" y="22" font-size="13" font-weight="650" fill="#0f172a">冷凝器</text>
+        <text x="163" y="22" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#868c98">02</text>
+        <text x="15" y="42" font-size="11" fill="#525866">向室外放热并液化</text>
+      </g>
+
+      <!-- Node 03 -->
+      <g transform="translate(244, 89)" filter="url(#nodeShadow)">
+        <rect x="0" y="0" width="176" height="56" rx="8" fill="#ffffff" stroke="#e4e4e7" stroke-width="1"/>
+        <rect x="0" y="11" width="3.5" height="34" rx="1.75" fill="#c97328"/>
+        <text x="15" y="22" font-size="13" font-weight="650" fill="#0f172a">节流阀</text>
+        <text x="163" y="22" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#868c98">03</text>
+        <text x="15" y="42" font-size="11" fill="#525866">压力骤降温度锐减</text>
+      </g>
+
+      <!-- Node 04 -->
+      <g transform="translate(0, 89)" filter="url(#nodeShadow)">
+        <rect x="0" y="0" width="176" height="56" rx="8" fill="#ffffff" stroke="#e4e4e7" stroke-width="1"/>
+        <rect x="0" y="11" width="3.5" height="34" rx="1.75" fill="#256f4e"/>
+        <text x="15" y="22" font-size="13" font-weight="650" fill="#0f172a">蒸发器</text>
+        <text x="163" y="22" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="10" fill="#868c98">04</text>
+        <text x="15" y="42" font-size="11" fill="#525866">室内吸热汽化除湿</text>
+      </g>
     </g>
 
-    <!-- Mini Live Slider Strip -->
-    <g transform="translate(26, 198)">
-      <rect x="0" y="0" width="404" height="48" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
-      <text x="14" y="21" font-size="11.5" font-weight="600" fill="#334155">实时滑块估算</text>
-      <rect x="14" y="31" width="196" height="6" rx="3" fill="#e2e8f0"/>
-      <rect x="14" y="31" width="128" height="6" rx="3" fill="#2563eb"/>
-      <circle cx="142" cy="34" r="6.5" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
-      <rect x="234" y="10" width="156" height="28" rx="14" fill="#dcfce7"/>
-      <text x="312" y="28" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">预估 ¥42 / 月 · 更省</text>
+    <!-- Bottom Hairline Divider + Sculptural Calculator Strip -->
+    <line x1="0" y1="196" x2="460" y2="196" stroke="#e4e4e7" stroke-width="1"/>
+    <rect x="1" y="197" width="458" height="74" rx="0" fill="#ffffff"/>
+    <path d="M 1 258 A 13 13 0 0 0 14 271 L 446 271 A 13 13 0 0 0 459 258 L 459 197 L 1 197 Z" fill="#ffffff"/>
+
+    <!-- Custom Thin-Track Slider -->
+    <g transform="translate(20, 214)">
+      <text x="0" y="11" font-size="11.5" font-weight="500" fill="#525866">综合能效比 COP</text>
+      <text x="234" y="11" text-anchor="end" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="11.5" font-weight="650" fill="#0f172a">3.5</text>
+      <rect x="0" y="25" width="234" height="3" rx="1.5" fill="#e4e4e7"/>
+      <rect x="0" y="25" width="144" height="3" rx="1.5" fill="#3b5bdb"/>
+      <circle cx="144" cy="26.5" r="7.5" fill="#ffffff" stroke="#3b5bdb" stroke-width="1.8" filter="url(#nodeShadow)"/>
+    </g>
+
+    <!-- Vertical Divider inside Footer -->
+    <line x1="278" y1="210" x2="278" y2="258" stroke="#e4e4e7" stroke-width="1"/>
+
+    <!-- Sculptural Readout -->
+    <g transform="translate(298, 210)">
+      <rect x="86" y="0" width="56" height="18" rx="9" fill="rgba(13,148,136,0.1)"/>
+      <circle cx="97" cy="9" r="2.5" fill="#0d9488"/>
+      <text x="104" y="12.5" font-size="10" font-weight="600" fill="#0d9488">高能效</text>
+      <text x="0" y="12" font-size="10.5" fill="#868c98">搬运热量</text>
+      <text x="0" y="42" font-family="ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace" font-size="27" font-weight="650" fill="#0f172a" letter-spacing="-1">21.0</text>
+      <text x="72" y="41" font-size="11" fill="#868c98">度当量</text>
     </g>
   </g>
 </svg>
