@@ -1,5 +1,7 @@
 node_modules/
 package-lock.json
+adapters/browser-extension/dist/
+release/
 *.log
 .DS_Store
 Thumbs.db

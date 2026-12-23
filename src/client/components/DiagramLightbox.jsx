@@ -1,11 +1,14 @@
-import React, { useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
+
+export const LightboxPortalContext = createContext(null);
 
 const MIN_ZOOM = 0.75;
 const MAX_ZOOM = 2.5;
 const ZOOM_STEP = 0.25;
 
 export function DiagramLightbox({ open, title, subtitle, caption, onClose, children }) {
+  const portalContainer = useContext(LightboxPortalContext);
   const [zoom, setZoom] = useState(1);
 
   useEffect(() => {
@@ -33,7 +36,8 @@ export function DiagramLightbox({ open, title, subtitle, caption, onClose, child
     };
   }, [open, onClose]);
 
-  if (!open || typeof document === 'undefined') return null;
+  const portalTarget = portalContainer || (typeof document !== 'undefined' ? document.body : null);
+  if (!open || !portalTarget) return null;
 
   const zoomOut = () => setZoom((z) => Math.max(MIN_ZOOM, Number((z - ZOOM_STEP).toFixed(2))));
   const zoomIn = () => setZoom((z) => Math.min(MAX_ZOOM, Number((z + ZOOM_STEP).toFixed(2))));
@@ -99,6 +103,6 @@ export function DiagramLightbox({ open, title, subtitle, caption, onClose, child
         {caption ? <div className="diui-lightbox-caption">{caption}</div> : null}
       </div>
     </div>,
-    document.body,
+    portalTarget,
   );
 }

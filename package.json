@@ -1,6 +1,6 @@
 {
   "name": "dsh-intelligent-ui",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Inline streaming Warm Tactile interactive UI for DeepSeek Harness: mix prose with live comparison cards, calculators, checklists, metrics, semantic flow diagrams, and overview cards—with zero extra tool round-trips and partial JSON streaming.",
   "license": "MIT",
   "author": "CharlieNotBrown",
@@ -48,6 +48,9 @@
   },
   "scripts": {
     "build": "node build.mjs",
+    "build:extension": "node adapters/browser-extension/build.mjs",
+    "pack:extension": "node scripts/pack-extension.mjs",
+    "build:demo": "node scripts/build-demo.mjs",
     "test": "node --test test/*.test.mjs",
     "prepublishOnly": "node build.mjs && node --test test/*.test.mjs"
   },

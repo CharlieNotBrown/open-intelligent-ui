@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="224" height="44" viewBox="0 0 224 44" role="img" aria-label="下载浏览器扩展 ZIP">
+  <rect x="0.5" y="0.5" width="223" height="43" rx="22" fill="#2563eb" stroke="#1d4ed8"/>
+  <g transform="translate(22, 13)" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M9 2v11m0 0l-4-4m4 4l4-4M2 16h14"/>
+  </g>
+  <text x="122" y="27" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="14" font-weight="700" fill="#ffffff">下载浏览器扩展 ZIP</text>
+</svg>

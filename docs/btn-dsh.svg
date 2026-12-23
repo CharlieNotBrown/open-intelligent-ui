@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="218" height="44" viewBox="0 0 218 44" role="img" aria-label="安装到 dsh / Antigravity">
+  <rect x="0.5" y="0.5" width="217" height="43" rx="22" fill="#f8fafc" stroke="#cbd5e1"/>
+  <g transform="translate(19, 14)" stroke="#334155" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M2 3l5 5-5 5M9 13h7"/>
+  </g>
+  <text x="119" y="27" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13.5" font-weight="700" fill="#0f172a">装进 dsh / Antigravity</text>
+</svg>

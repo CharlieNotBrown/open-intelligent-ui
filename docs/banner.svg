@@ -40,7 +40,7 @@
     <!-- Top Pill -->
     <rect x="64" y="54" width="218" height="30" rx="15" fill="#dbeafe" stroke="#93c5fd" stroke-width="1"/>
     <circle cx="82" cy="69" r="4.5" fill="#2563eb"/>
-    <text x="95" y="74" font-size="13" font-weight="600" fill="#1e3a8a">Warm Tactile · v0.2.1</text>
+    <text x="95" y="74" font-size="13" font-weight="600" fill="#1e3a8a">Warm Tactile · v0.2.2</text>
 
     <!-- Title -->
     <text x="64" y="138" font-size="52" font-weight="800" fill="#0f172a" letter-spacing="-1">Open Intelligent UI</text>
@@ -51,14 +51,17 @@
 
     <!-- Platform Pills -->
     <g transform="translate(64, 232)">
-      <rect x="0" y="0" width="186" height="32" rx="16" fill="#ffffff" stroke="#d6d3d1" stroke-width="1"/>
-      <text x="93" y="21" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">DeepSeek Harness (dsh)</text>
+      <rect x="0" y="0" width="166" height="32" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="1"/>
+      <text x="83" y="21" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1d4ed8">Web Gemini / DeepSeek</text>
 
-      <rect x="196" y="0" width="170" height="32" rx="16" fill="#ffffff" stroke="#d6d3d1" stroke-width="1"/>
-      <text x="281" y="21" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">Antigravity MCP App</text>
+      <rect x="176" y="0" width="162" height="32" rx="16" fill="#ffffff" stroke="#d6d3d1" stroke-width="1"/>
+      <text x="257" y="21" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0f172a">DeepSeek Harness (dsh)</text>
 
-      <rect x="376" y="0" width="150" height="32" rx="16" fill="#ffffff" stroke="#d6d3d1" stroke-width="1"/>
-      <text x="451" y="21" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">Pi / Custom Agents</text>
+      <rect x="348" y="0" width="128" height="32" rx="16" fill="#ffffff" stroke="#d6d3d1" stroke-width="1"/>
+      <text x="412" y="21" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0f172a">Antigravity</text>
+
+      <rect x="486" y="0" width="76" height="32" rx="16" fill="#ffffff" stroke="#d6d3d1" stroke-width="1"/>
+      <text x="524" y="21" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0f172a">Pi / SDK</text>
     </g>
 
     <!-- Feature Line -->

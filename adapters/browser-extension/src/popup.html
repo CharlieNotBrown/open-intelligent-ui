@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Open Intelligent UI</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <div class="oiui-popup">
+      <header class="head">
+        <div class="brand">
+          <span class="badge-icon" aria-hidden="true">✦</span>
+          <div>
+            <h1>Open Intelligent UI</h1>
+            <p class="sub">Warm Tactile · 网页端 v0.2.2</p>
+          </div>
+        </div>
+      </header>
+
+      <section class="card row">
+        <div>
+          <div class="label">启用网页卡片渲染</div>
+          <div class="hint">自动识别 ui-* 及 Gemini「代码段」JSON</div>
+        </div>
+        <label class="switch">
+          <input id="toggle-enabled" type="checkbox" checked />
+          <span class="slider"></span>
+        </label>
+      </section>
+
+      <section class="card stack">
+        <div class="label">Gemini Skill 快速配置</div>
+        <button id="copy-prompt" type="button" class="btn primary">
+          复制 Gemini Skill 完整指令
+        </button>
+        <button id="copy-meta" type="button" class="btn ghost">
+          复制 Skill 名称与触发描述
+        </button>
+        <button id="copy-test" type="button" class="btn ghost">
+          复制一条测试提问
+        </button>
+        <div id="copy-status" class="status" role="status" aria-live="polite"></div>
+      </section>
+
+      <section class="card guide">
+        <div class="label">3 步开启（无需 API Key）</div>
+        <ol>
+          <li>在 Gemini 左侧进入 <strong>自定义 → Skill → 手动创建</strong></li>
+          <li>填入名称 <code>open-intelligent-ui</code>、描述与上方指令</li>
+          <li>对话里输入 <code>/open-intelligent-ui 你的问题</code></li>
+        </ol>
+      </section>
+
+      <footer class="sites">
+        <span class="pill ok">Gemini</span>
+        <span class="pill">DeepSeek</span>
+        <span class="pill">ChatGPT</span>
+        <span class="pill">Claude</span>
+      </footer>
+    </div>
+    <script src="./popup.js"></script>
+  </body>
+</html>

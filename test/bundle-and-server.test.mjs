@@ -154,6 +154,8 @@ test('built client bundle loads in dsh ModuleLoader and registers both slots', a
     useCallback: (fn) => fn,
     useMemo: (fn) => fn(),
     useRef: () => ({ current: null }),
+    createContext: (def) => ({ _def: def }),
+    useContext: (ctx) => ctx?._def ?? null,
   };
 
   const exportsObj = registeredModule.factory((id) => {
