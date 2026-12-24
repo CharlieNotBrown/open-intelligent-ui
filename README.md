@@ -8,7 +8,7 @@
 
 <p align="center">
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License" /></a>
-  <img src="https://img.shields.io/badge/version-0.3.0-059669.svg" alt="Version 0.3.0" />
+  <img src="https://img.shields.io/badge/version-0.4.0-059669.svg" alt="Version 0.4.0" />
   <img src="https://img.shields.io/badge/node-%3E%3D20-339933.svg" alt="Node 20+" />
   <img src="https://img.shields.io/badge/security-zero--eval%20%26%20SVG%20allowlist-f59e0b.svg" alt="Zero eval & SVG allowlist" />
   <img src="https://img.shields.io/badge/platforms-Web%20%7C%20dsh%20%7C%20Antigravity%20%7C%20Pi-6366f1.svg" alt="Platforms" />
@@ -46,17 +46,17 @@
 
 适合平时在浏览器里用 **Gemini / DeepSeek / ChatGPT / Claude** 的用户，**不用装 Node.js**：
 
-1. **下载解压**：前往 [最新 Release](https://github.com/CharlieNotBrown/open-intelligent-ui/releases/latest) 下载 `open-intelligent-ui-extension-v0.3.0.zip` 并解压到固定目录。
+1. **下载解压**：前往 [最新 Release](https://github.com/CharlieNotBrown/open-intelligent-ui/releases/latest) 下载 `open-intelligent-ui-extension-v0.4.0.zip` 并解压到固定目录。
 2. **加载扩展**：打开 `chrome://extensions/`（Edge 为 `edge://extensions/`）→ 开启右上角 **开发者模式** → 点 **加载已解压的扩展程序** → 选中解压后的 `open-intelligent-ui-extension` 文件夹。
 3. **开启 Gemini Skill（推荐，最稳）**：点浏览器工具栏插件图标 → 点 **「复制 Gemini Skill 完整指令」** → 在 Gemini 左侧 **自定义 → Skill → 手动创建**（名称填 `open-intelligent-ui`）→ 回到任意对话输入 `/open-intelligent-ui 介绍一下空调的运行原理`。
 
-> 扩展自带 **自动识别 Gemini 通用「代码段」JSON** 能力（精准匹配 schema，不误伤普通代码与配置），**刷新已有历史对话也会自动变成可点卡片**；每张卡片右下角可随时点 **`查看源码`** 还原。
+> 扩展自带 **自动识别 Gemini 通用「代码段」JSON** 与 **断括号容错恢复** 能力（精准匹配 schema，不误伤普通代码与配置），**刷新已有历史对话也会自动变成可点卡片**；每张卡片右上角可随时点 **`</>`** 查看源码。
 
 ---
 
-## 双套内置皮肤（即时切换 · 明暗自适应）
+## 双套内置皮肤与 v0.4.0 核心升级（即时切换 · 明暗自适应）
 
-- **1 · 极简留白（`quiet`，默认）**：OpenAI / Dieter Rams 风格——去掉厚重外框和彩虹底色，靠留白和细分割线自然嵌入聊天流，节点用 6px 语义色点 + `01` 等宽序号。
+- **1 · 编辑内嵌风（`quiet`，默认）**：继承宿主字体与微暖中性色调，极淡 `1px` 圆角容器自然融入正文，表格化细线指标条，`</>` 源码切换收进右上角悬停显现；4–6 节点流程图自动排成**宽屏双排折行（1:1 不压缩字号）**，`ui-calc` / `ui-metrics` 默认启用**自适应小数精度与除零保护**。
 - **3 · 精密仪器（`linear`）**：Linear / Vercel Geist 风格——16px 极淡点阵画布、左侧 3.5px 语义色条、等宽数字与精密细线。
 
 在 **`dsh`** 中点击输入框左下角 `✦` 旁的皮肤按钮、或在 **浏览器扩展** 弹窗里点「极简留白 / 精密仪器」，均可一键实时切换（自动持久化）。
@@ -129,7 +129,7 @@ dsh plugin --profile desktop add "file:$((Get-Location).Path -replace '\\','/')"
 
 | 开销项 | 数值（实测参考） | 说明 |
 | :--- | :--- | :--- |
-| 固定系统提示词 | **~1,430 token**（3,523 字符） | 多轮对话直接命中 **Prompt Cache**，实际新增极低 |
+| 固定系统提示词 | **~1,480 token**（3,610 字符） | 多轮对话直接命中 **Prompt Cache**，实际新增极低 |
 | 单个 `ui-flow` / `ui-compare` / `ui-checklist` | **~130 ~ 250 token** | 短字段紧凑 JSON，不塞长段落 |
 | 单个 `ui-svg`（手写矢量图） | **~400 ~ 600 token** | 仅在流程图无法表达剖面/能量流时按需使用 |
 | 额外工具调用往返 | **0 次** | 比跑 Python 脚本写 PNG + 调工具读图更省轮次 |
@@ -146,7 +146,7 @@ npm install
 npm run build             # 构建 dsh 服务端与客户端包
 npm run build:extension   # 构建 Chrome/Edge 扩展到 adapters/browser-extension/dist
 npm run pack:extension    # 打包可分发的扩展 ZIP 到 release/
-npm test                  # 运行全部 29 项单元测试
+npm test                  # 运行全部 46 项单元测试
 ```
 
 ## License

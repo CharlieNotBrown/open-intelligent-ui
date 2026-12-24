@@ -21,9 +21,15 @@ test('variables, ternary, comparisons, and logical operators', () => {
   assert.equal(evaluateExpr('max(a, b) - min(a, b)', { a: 12, b: 5 }), 7);
 });
 
-test('division by zero safety and injection blocking', () => {
-  assert.equal(evaluateExpr('10 / 0'), 0);
-  assert.equal(evaluateExpr('10 % 0'), 0);
+test('division by zero, domain errors, propagation, and injection blocking', () => {
+  assert.equal(evaluateExpr('10 / 0'), Infinity);
+  assert.equal(evaluateExpr('-10 / 0'), -Infinity);
+  assert.ok(Number.isNaN(evaluateExpr('0 / 0')));
+  assert.ok(Number.isNaN(evaluateExpr('10 % 0')));
+  assert.ok(Number.isNaN(evaluateExpr('sqrt(-4)')));
+  assert.ok(Number.isNaN(evaluateExpr('0 / 0 + 5')));
+  assert.ok(Number.isNaN(evaluateExpr('round(0 / 0, 2)')));
+  assert.equal(evaluateExpr('round(10 / 0, 2)'), Infinity);
   assert.throws(() => evaluateExpr('alert(1)'), /Unknown function/);
   assert.throws(() => evaluateExpr('window.location'), /Unexpected character|Unknown identifier/);
   assert.throws(() => evaluateExpr('missing + 1'), /Unknown identifier/);

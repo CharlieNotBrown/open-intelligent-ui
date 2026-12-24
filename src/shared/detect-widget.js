@@ -31,9 +31,53 @@ function isPlainObject(v) {
   return v !== null && typeof v === 'object' && !Array.isArray(v);
 }
 
+function hasCompareStructure(obj) {
+  const hasOptions =
+    Array.isArray(obj.options) &&
+    obj.options.some(
+      (o) =>
+        isPlainObject(o) &&
+        (o.name || o.title || o.label) &&
+        (Array.isArray(o.pros) ||
+          Array.isArray(o.cons) ||
+          typeof o.summary === 'string' ||
+          typeof o.headline === 'string' ||
+          typeof o.recommended === 'boolean'),
+    );
+  const hasLenses =
+    Array.isArray(obj.lenses) &&
+    obj.lenses.some(
+      (l) =>
+        isPlainObject(l) &&
+        l.label &&
+        (l.recommendedId || l.recommended || isPlainObject(l.scores)),
+    );
+  return { hasOptions, hasLenses };
+}
+
 function inferWidgetType(obj, complete) {
   if (!isPlainObject(obj)) return null;
-  if (typeof obj.title !== 'string' || obj.title.trim().length === 0) return null;
+  const hasTitle = typeof obj.title === 'string' && obj.title.trim().length > 0;
+
+  // Unmistakable ui-compare structure is allowed even when title is omitted
+  const cmp = hasCompareStructure(obj);
+  if (
+    !hasTitle &&
+    ((cmp.hasLenses && Array.isArray(obj.options)) ||
+      (cmp.hasOptions &&
+        obj.options.some(
+          (o) =>
+            isPlainObject(o) &&
+            (Array.isArray(o.pros) ||
+              Array.isArray(o.cons) ||
+              typeof o.recommended === 'boolean' ||
+              typeof o.headline === 'string'),
+        )))
+  ) {
+    return 'ui-compare';
+  }
+
+  if (!hasTitle) return null;
 
   // 1. ui-svg
   if (typeof obj.svg === 'string' && /<svg\b/i.test(obj.svg)) {
@@ -69,22 +113,7 @@ function inferWidgetType(obj, complete) {
   }
 
   // 4. ui-compare
-  if (
-    (Array.isArray(obj.options) &&
-      obj.options.some(
-        (o) =>
-          isPlainObject(o) &&
-          o.name &&
-          (Array.isArray(o.pros) ||
-            Array.isArray(o.cons) ||
-            typeof o.summary === 'string' ||
-            typeof o.headline === 'string' ||
-            typeof o.recommended === 'boolean'),
-      )) ||
-    (Array.isArray(obj.lenses) &&
-      obj.lenses.some((l) => isPlainObject(l) && l.label && l.recommendedId) &&
-      (!complete || Array.isArray(obj.options)))
-  ) {
+  if (cmp.hasOptions || (cmp.hasLenses && (!complete || Array.isArray(obj.options)))) {
     return 'ui-compare';
   }
 
@@ -135,8 +164,19 @@ function inferWidgetType(obj, complete) {
 }
 
 export function detectWidgetFromCodeBlock({ lang = '', raw = '', complete = true } = {}) {
-  const normLang = normalizeLang(lang);
-  const safeRaw = typeof raw === 'string' ? raw : '';
+  let normLang = normalizeLang(lang);
+  let safeRaw = typeof raw === 'string' ? raw.replace(/^\uFEFF/, '') : '';
+
+  if (GENERIC_LANGS.has(normLang)) {
+    const headerMatch = safeRaw.trimStart().match(/^(ui-(?:flow|svg|compare|calc|checklist|metrics|cards)|json)[ \t]*\r?\n([\s\S]*)$/i);
+    if (headerMatch) {
+      const prefixLang = headerMatch[1].toLowerCase();
+      safeRaw = headerMatch[2];
+      if (EXPLICIT_TYPES.has(prefixLang)) {
+        normLang = prefixLang;
+      }
+    }
+  }
 
   if (EXPLICIT_TYPES.has(normLang)) {
     const parsed = parsePartialJson(safeRaw, { isComplete: complete });
@@ -163,11 +203,22 @@ export function detectWidgetFromCodeBlock({ lang = '', raw = '', complete = true
   }
 
   const trimmed = safeRaw.trim();
-  if (!trimmed.startsWith('{')) {
-    return { matched: false };
+  let candidate = trimmed;
+  let parsed = trimmed.startsWith('{') ? parsePartialJson(trimmed, { isComplete: complete }) : { ok: false, value: null };
+
+  if (!parsed.ok || !isPlainObject(parsed.value)) {
+    const firstBrace = trimmed.indexOf('{');
+    const lastBrace = trimmed.lastIndexOf('}');
+    // Allow extracting a JSON object only when wrapped by short non-code noise
+    if (firstBrace >= 0 && lastBrace > firstBrace && (firstBrace > 0 || lastBrace < trimmed.length - 1)) {
+      const prefix = trimmed.slice(0, firstBrace).trim();
+      if (!/[=;()[\]]\s*$/.test(prefix) && !/\b(?:const|let|var|function|return|export|import)\b/.test(prefix)) {
+        candidate = trimmed.slice(firstBrace, lastBrace + 1);
+        parsed = parsePartialJson(candidate, { isComplete: complete });
+      }
+    }
   }
 
-  const parsed = parsePartialJson(trimmed, { isComplete: complete });
   if (!parsed.ok || !isPlainObject(parsed.value)) {
     return { matched: false };
   }

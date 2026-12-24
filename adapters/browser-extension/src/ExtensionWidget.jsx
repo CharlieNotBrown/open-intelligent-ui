@@ -1,4 +1,5 @@
 import React, { Component } from 'react';
+import { WidgetMetaContext } from '../../../src/client/components/WidgetShell.jsx';
 import { ComparisonCard } from '../../../src/client/components/ComparisonCard.jsx';
 import { CalculatorCard } from '../../../src/client/components/CalculatorCard.jsx';
 import { ChecklistCard } from '../../../src/client/components/ChecklistCard.jsx';
@@ -83,9 +84,20 @@ export function ExtensionWidget({
 
   const body =
     parsedOk && data ? (
-      <ExtErrorBoundary onCrash={onCrash}>
-        {renderCard(widgetType, data, streaming, inputActions)}
-      </ExtErrorBoundary>
+      <WidgetMetaContext.Provider value={{ onToggleSource }}>
+        <ExtErrorBoundary onCrash={onCrash}>
+          {renderCard(widgetType, data, streaming, inputActions)}
+        </ExtErrorBoundary>
+      </WidgetMetaContext.Provider>
+    ) : !streaming ? (
+      <div className="oiui-source-bar">
+        <span className="oiui-source-label">
+          {TYPE_TITLES[widgetType] || '交互组件'} · JSON 格式异常，已保留原文
+        </span>
+        <button type="button" className="diui-chip" onClick={onToggleSource}>
+          查看源码
+        </button>
+      </div>
     ) : (
       <div className="diui-widget" aria-busy="true">
         <div className="diui-header">
@@ -106,14 +118,5 @@ export function ExtensionWidget({
       </div>
     );
 
-  return (
-    <div className="oiui-ext-wrap">
-      {body}
-      <div className="oiui-ext-meta">
-        <button type="button" className="oiui-source-toggle" onClick={onToggleSource}>
-          查看源码
-        </button>
-      </div>
-    </div>
-  );
+  return <div className="oiui-ext-wrap">{body}</div>;
 }

@@ -4,6 +4,7 @@ import {
   applyHostStyleVariables,
 } from '@modelcontextprotocol/ext-apps';
 import { evaluateExpr } from './expr.js';
+import { formatNumber } from './format-number.js';
 
 const root = document.getElementById('ve-root');
 const app = new App({ name: 'Visual Expression UI', version: '3.0.0' }, {});
@@ -47,24 +48,13 @@ function applyHostContext(ctx) {
   if (ctx.styles?.variables) applyHostStyleVariables(ctx.styles.variables);
 }
 
-function safeEval(expr, scope, fallback = 0) {
+function safeEval(expr, scope, fallback = Number.NaN) {
   if (!expr) return fallback;
   try {
     return evaluateExpr(expr, scope);
   } catch {
     return fallback;
   }
-}
-
-function formatNumber(val, decimals = 0, prefix = '', suffix = '') {
-  const n = Number(val);
-  if (!Number.isFinite(n)) return `${prefix}${val ?? ''}${suffix}`;
-  const rounded = decimals > 0 ? n.toFixed(decimals) : String(Math.round(n));
-  const formatted = Number(rounded).toLocaleString('zh-CN', {
-    minimumFractionDigits: decimals,
-    maximumFractionDigits: decimals,
-  });
-  return `${prefix}${formatted}${suffix}`;
 }
 
 function pillClass(tone) {
@@ -461,30 +451,38 @@ function renderCalculator(data) {
   function updateOutputs() {
     const scope = { ...state };
     const values = outputs.map((out) => {
-      const raw = safeEval(out.formula, scope, 0);
+      const raw = safeEval(out.formula, scope, Number.NaN);
       scope[out.id] = raw;
       return { out, raw };
     });
 
-    const maxAbs = Math.max(...values.map((v) => Math.abs(Number(v.raw) || 0)), 1);
-    const showBars = values.length >= 2 && values.every((v) => Number.isFinite(Number(v.raw)));
+    const finiteAbs = values
+      .filter((v) => typeof v.raw === 'number' && Number.isFinite(v.raw))
+      .map((v) => Math.abs(v.raw));
+    const maxAbs = Math.max(...finiteAbs, 1);
+    const hasFiniteBars = values.length >= 2 && finiteAbs.length > 0;
 
     latestComputed = values.map(({ out, raw }) => {
-      const display = formatNumber(raw, out.decimals ?? 0, out.prefix || '', out.suffix || '');
+      const display = formatNumber(raw, out.decimals, out.prefix || '', out.suffix || '');
       const isHighlight = out.highlightWhen ? Boolean(safeEval(out.highlightWhen, scope, false)) : false;
+      const pct =
+        hasFiniteBars && typeof raw === 'number' && Number.isFinite(raw)
+          ? Math.max(4, Math.min(100, Math.round((Math.abs(raw) / maxAbs) * 100)))
+          : null;
       return {
         id: out.id,
         label: out.label,
-        raw: Number(raw) || 0,
+        raw,
         display,
         isHighlight,
+        pct,
         out,
       };
     });
 
     const cards = latestComputed.map((item) => {
       const isSel = item.id === selectedId;
-      const pct = showBars ? Math.max(4, Math.min(100, Math.round((Math.abs(item.raw) / maxAbs) * 100))) : null;
+      const pct = item.pct;
       const tags = el('div', { class: 've-pills' });
       for (const t of item.out.tags || []) {
         tags.appendChild(el('span', { class: pillClass(t.tone), text: t.text }));
@@ -671,13 +669,13 @@ function renderMetrics(data) {
     () => {
       const sel = items.find((i) => i.id === selectedId);
       return sel
-        ? `已选：${sel.label} (${formatNumber(sel.value, data.decimals ?? 0, '', unit)})`
+        ? `已选：${sel.label} (${formatNumber(sel.value, data.decimals, '', unit)})`
         : '点击条目查看详情或带入追问';
     },
     () => {
       const sel = items.find((i) => i.id === selectedId);
       const name = sel ? sel.label : '未选择';
-      const val = sel ? formatNumber(sel.value, data.decimals ?? 0, '', unit) : '';
+      const val = sel ? formatNumber(sel.value, data.decimals, '', unit) : '';
       return {
         label: `关注指标：${name}`,
         text: `[${data.title || '指标对比'}] 用户关注「${name}」(${val})。`,
@@ -719,7 +717,7 @@ function renderMetrics(data) {
       const isBest = items.length >= 2 && Number(item.value) === bestVal;
       const isSel = item.id === selectedId;
       const pct = Math.max(4, Math.min(100, Math.round((Math.max(0, Number(item.value) || 0) / maxVal) * 100)));
-      const displayVal = item.displayValue || formatNumber(item.value, data.decimals ?? 0, '', unit);
+      const displayVal = item.displayValue || formatNumber(item.value, data.decimals, '', unit);
 
       return el(
         'button',

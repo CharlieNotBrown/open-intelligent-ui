@@ -31,8 +31,8 @@ export const INTELLIGENT_UI_PROMPT = `## 智能交互界面输出规范（dsh-in
 3. **\`ui-compare\` — 多视角方案对比卡**（≥2 个方案或模式对比；可配 \`lenses\` 切换推荐项）
 \`{"title":"...","lenses":[{"id":"cost","label":"省钱优先","recommendedId":"a","scores":{"a":90,"b":55}}],"options":[{"id":"a","name":"方案A","headline":"¥42","headlineUnit":"/月","summary":"短说明","badge":"推荐","recommended":true,"score":90,"pros":["优点"],"cons":["注意点"]}]}\`
 
-4. **\`ui-calc\` — 滑块/开关/单选估算器**（预算、能耗、COP/能效、容量试算；公式只支持 \`+ - * / % ^\`、比较、\`? :\`、\`&& || !\` 及 \`min/max/round/ceil/floor/abs/sqrt/pow/clamp\`）
-\`{"title":"...","inputs":[{"id":"n","label":"输入量","type":"slider","min":1,"max":20,"step":1,"default":5,"unit":"度"}],"outputs":[{"id":"a","label":"结果","formula":"round(n*3.5,1)","suffix":" 份","highlightWhen":"a>=10","highlightLabel":"高效率"}]}\`
+4. **\`ui-calc\` — 滑块/开关/单选估算器**（预算、能耗、COP/能效、容量试算；公式只支持 \`+ - * / % ^\`、比较、\`? :\`、\`&& || !\` 及 \`min/max/round/ceil/floor/abs/sqrt/pow/clamp\`；默认自适应小数精度，数学/三角/物理/比例勿设 \`decimals\` 也勿在公式里提前 \`round()\`，金额可设 \`decimals:2\`，人数/件数等整数可设 \`decimals:0\`）
+\`{"title":"...","inputs":[{"id":"n","label":"输入量","type":"slider","min":1,"max":20,"step":1,"default":5,"unit":"度"}],"outputs":[{"id":"a","label":"结果","formula":"n*3.5","suffix":" 份","highlightWhen":"a>=10","highlightLabel":"高效率"}]}\`
 
 5. **\`ui-checklist\` — 可勾选执行清单**（≥3 步排障/配置/上线步骤；可选单行 \`command\` 一键复制）
 \`{"title":"...","items":[{"id":"1","title":"构建检查","detail":"短说明","tag":"必做","tagTone":"warning","command":"npm run build","checked":false}]}\`

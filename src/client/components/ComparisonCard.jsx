@@ -11,9 +11,27 @@ function findScore(scoresObj, optId) {
   return key !== undefined ? scoresObj[key] : undefined;
 }
 
+function normalizeTags(val) {
+  if (Array.isArray(val)) {
+    return val
+      .map((item) => {
+        if (typeof item === 'string') return item;
+        if (item && typeof item === 'object') return item.text || item.label || item.title || '';
+        return '';
+      })
+      .filter(Boolean);
+  }
+  if (typeof val === 'string' && val.trim()) return [val.trim()];
+  return [];
+}
+
+function getOptName(opt) {
+  return opt?.name || opt?.title || opt?.label || '';
+}
+
 export function ComparisonCard({ data, streaming, inputActions }) {
   const options = Array.isArray(data?.options)
-    ? data.options.filter((o) => o && typeof o === 'object' && o.name)
+    ? data.options.filter((o) => o && typeof o === 'object' && getOptName(o))
     : [];
   const lenses = Array.isArray(data?.lenses)
     ? data.lenses.filter((l) => l && typeof l === 'object' && l.label)
@@ -24,7 +42,7 @@ export function ComparisonCard({ data, streaming, inputActions }) {
 
   const lens = lenses[activeLensIdx] || lenses[0] || null;
   const fallbackRec = options.find((o) => o.recommended)?.id || options[0]?.id || '';
-  const recId = lens?.recommendedId || fallbackRec;
+  const recId = lens?.recommendedId || lens?.recommended || fallbackRec;
   const effectiveSelected =
     options.find((o) => o.id === selectedId)?.id || fallbackRec;
   const selectedOpt = options.find((o) => o.id === effectiveSelected) || null;
@@ -33,12 +51,12 @@ export function ComparisonCard({ data, streaming, inputActions }) {
   if (lens) summaryParts.push(`视角：${lens.label}`);
   if (selectedOpt) {
     summaryParts.push(
-      `已选：${selectedOpt.name}${selectedOpt.headline ? ` (${selectedOpt.headline})` : ''}`,
+      `已选：${getOptName(selectedOpt)}${selectedOpt.headline ? ` (${selectedOpt.headline})` : ''}`,
     );
   }
 
   const followUpText = selectedOpt
-    ? `在「${data.title || '方案对比'}」中我倾向「${selectedOpt.name}」${lens ? `（侧重「${lens.label}」）` : ''}，请给出具体的落地步骤与关键注意点。`
+    ? `在「${data?.title || '方案对比'}」中我倾向「${getOptName(selectedOpt)}」${lens ? `（侧重「${lens.label}」）` : ''}，请给出具体的落地步骤与关键注意点。`
     : '';
 
   const headerRight = lenses.length > 0 ? (
@@ -79,6 +97,10 @@ export function ComparisonCard({ data, streaming, inputActions }) {
             const score = lensScore !== undefined ? Number(lensScore) : opt.score !== undefined ? Number(opt.score) : null;
             const pct = score !== null && Number.isFinite(score) ? Math.max(4, Math.min(100, score)) : null;
 
+            const optName = getOptName(opt);
+            const pros = normalizeTags(opt.pros);
+            const cons = normalizeTags(opt.cons);
+
             return (
               <button
                 key={oid}
@@ -87,7 +109,7 @@ export function ComparisonCard({ data, streaming, inputActions }) {
                 onClick={() => setSelectedId(opt.id || oid)}
               >
                 <div className="diui-card-head">
-                  <span className="diui-card-title">{opt.name}</span>
+                  <span className="diui-card-title">{optName}</span>
                   {isRec ? (
                     <span className="diui-pill diui-pill-success">{opt.badge || '推荐'}</span>
                   ) : opt.badge ? (
@@ -109,12 +131,12 @@ export function ComparisonCard({ data, streaming, inputActions }) {
                     />
                   </div>
                 ) : null}
-                {(opt.pros?.length || opt.cons?.length) ? (
+                {(pros.length || cons.length) ? (
                   <div className="diui-pills">
-                    {(opt.pros || []).map((p, i) => (
+                    {pros.map((p, i) => (
                       <span key={`p-${i}`} className="diui-pill diui-pill-success">{p}</span>
                     ))}
-                    {(opt.cons || []).map((c, i) => (
+                    {cons.map((c, i) => (
                       <span key={`c-${i}`} className="diui-pill diui-pill-warning">{c}</span>
                     ))}
                   </div>

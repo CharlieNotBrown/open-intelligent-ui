@@ -1,15 +1,6 @@
 import React, { useState } from 'react';
-import { evaluateExpr } from '../../shared/expr.js';
-import { WidgetShell, formatNumber, gridColsClass, pillToneClass } from './WidgetShell.jsx';
-
-function safeEval(expr, scope, fallback = 0) {
-  if (!expr) return fallback;
-  try {
-    return evaluateExpr(expr, scope);
-  } catch {
-    return fallback;
-  }
-}
+import { resolveCalculatorState, computeCalculatorOutputs } from '../../shared/calculator.js';
+import { WidgetShell, gridColsClass, pillToneClass } from './WidgetShell.jsx';
 
 export function CalculatorCard({ data, streaming, inputActions }) {
   const inputs = Array.isArray(data?.inputs)
@@ -23,34 +14,8 @@ export function CalculatorCard({ data, streaming, inputActions }) {
   const [overrides, setOverrides] = useState({});
   const [selectedId, setSelectedId] = useState(null);
 
-  const state = {};
-  for (const inp of inputs) {
-    if (Object.prototype.hasOwnProperty.call(overrides, inp.id)) {
-      state[inp.id] = overrides[inp.id];
-    } else if (inp.type === 'toggle') {
-      state[inp.id] = Boolean(inp.default);
-    } else if (inp.type === 'select') {
-      const first = inp.options?.[0]?.value ?? 0;
-      state[inp.id] = inp.default !== undefined ? inp.default : first;
-    } else {
-      state[inp.id] = inp.default !== undefined ? Number(inp.default) : Number(inp.min ?? 0);
-    }
-  }
-
-  const scope = { ...state };
-  const computed = outputs.map((out) => {
-    const raw = safeEval(out.formula, scope, 0);
-    scope[out.id] = raw;
-    return {
-      out,
-      id: out.id,
-      label: out.label,
-      raw: Number(raw) || 0,
-      display: formatNumber(raw, out.decimals ?? 0, out.prefix || '', out.suffix || ''),
-    };
-  });
-
-  const maxAbs = Math.max(...computed.map((c) => Math.abs(c.raw)), 1);
+  const state = resolveCalculatorState(inputs, overrides);
+  const { computed } = computeCalculatorOutputs(outputs, state);
   const effectiveSelected = computed.find((c) => c.id === selectedId)?.id || computed[0]?.id || '';
 
   const paramsText = inputs
@@ -157,13 +122,9 @@ export function CalculatorCard({ data, streaming, inputActions }) {
       {computed.length > 0 ? (
         <div className={gridColsClass(computed.length)}>
           {computed.map((item) => {
-            const isHighlight = item.out.highlightWhen
-              ? Boolean(safeEval(item.out.highlightWhen, scope, false))
-              : false;
+            const isHighlight = item.isHighlight;
             const isSel = item.id === effectiveSelected;
-            const pct = computed.length >= 2
-              ? Math.max(4, Math.min(100, Math.round((Math.abs(item.raw) / maxAbs) * 100)))
-              : null;
+            const pct = item.pct;
 
             return (
               <button

@@ -10,6 +10,10 @@ const outDir = path.join(__dirname, 'dist');
 const outHtml = path.join(outDir, 'app.html');
 
 const css = await fs.readFile(cssFile, 'utf-8');
+const nodePaths = process.env.NODE_PATH
+  ? process.env.NODE_PATH.split(path.delimiter).filter(Boolean)
+  : [];
+
 const result = await esbuild.build({
   entryPoints: [entryFile],
   bundle: true,
@@ -18,6 +22,7 @@ const result = await esbuild.build({
   minify: true,
   write: false,
   platform: 'browser',
+  nodePaths,
 });
 
 const js = result.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');

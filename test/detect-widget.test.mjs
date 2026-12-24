@@ -157,3 +157,39 @@ test('rejects ordinary JSON, package.json, JS code, and objects without title', 
     false,
   );
 });
+
+test('recovers real Gemini ui-compare failure and flexible compare shapes', () => {
+  const realGeminiFail = `{"title":"开头钩子策略对比","lenses":[{"id":"retention","label":"完播率优先（抖音/小红书）","recommendedId":"a","scores":{"a":92,"b":85,"c":48}},{"id":"memorable","label":"记忆点与传播（B站/X）","recommendedId":"b","scores":{"a":80,"b":94,"c":58}},{"id":"low_effort","label":"低剪辑成本","recommendedId":"a","scores":{"a":90,"b":65,"c":76}}],"options":[{"id":"a","name":"方案 A：3秒视觉直切","headline":"3秒","headlineUnit":"见效果","summary":"删除小品梗，开屏直接展示 Gemini 回答里原地长出可交互图表","badge":"稳妥首选","recommended":true,"score":92,"pros":["零理解门槛，前3秒留存最高"],"cons":["开场风格偏工具评测"]},{"id":"b","name":"方案 B：梗图合一双关","headline":"6秒","headlineUnit":"现场出图","summary":"同步在屏幕里生成「冰箱流程图」","badge":"创意最高","recommended":false,"score":85,"pros":["破题极丝滑"],"cons":["剪辑成本高"]},{"id":"c","name":"方案 C：原样音频+补过渡句","headline":"12秒","headlineUnit":"慢热切入","summary":"保留原脚本4句","badge":"不建议","recommended":false,"score":48,"pros":["改动最小"],"cons":["总时长大概率突破95秒"}]}`;
+  const detReal = detectWidgetFromCodeBlock({
+    lang: '代码段',
+    raw: realGeminiFail,
+    complete: true,
+  });
+  assert.equal(detReal.matched, true);
+  assert.equal(detReal.widgetType, 'ui-compare');
+  assert.equal(detReal.data.lenses.length, 3);
+  assert.equal(detReal.data.options.length, 3);
+
+  const noTitleCompare = detectWidgetFromCodeBlock({
+    lang: '代码段',
+    raw: JSON.stringify({
+      lenses: [{ id: 'a', label: '视角一', recommendedId: 'x', scores: { x: 90, y: 60 } }],
+      options: [
+        { id: 'x', title: '方案 X', pros: ['快'], cons: ['贵'] },
+        { id: 'y', label: '方案 Y', pros: ['省钱'], cons: ['慢'] },
+      ],
+    }),
+    complete: true,
+  });
+  assert.equal(noTitleCompare.matched, true);
+  assert.equal(noTitleCompare.widgetType, 'ui-compare');
+
+  const prefixed = detectWidgetFromCodeBlock({
+    lang: '代码段',
+    raw: 'ui-compare\n{"title":"切换","options":[{"id":"a","name":"A","pros":["好"]}]}',
+    complete: true,
+  });
+  assert.equal(prefixed.matched, true);
+  assert.equal(prefixed.widgetType, 'ui-compare');
+  assert.equal(prefixed.explicit, true);
+});

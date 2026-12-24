@@ -404,6 +404,218 @@ export function computeFlowLayout({
     return shiftAndBuild(gridNodes, [], gridEdges, { margin: 20, layoutMode: 'grid-2x2' });
   }
 
+  // Case A2: 4-6 node sequential forward chain (ungrouped or 2 contiguous groups)
+  // -> wide 2-row wrapped layout so narrative flows render 1:1 across chat column width
+  const hasBackEdge = edges.some((e) => e.isBack);
+  if (
+    !hasBackEdge &&
+    nodes.length >= 4 &&
+    nodes.length <= 6 &&
+    layers.length === nodes.length &&
+    maxLayerSize === 1
+  ) {
+    const ordered = layers.map((l) => l[0]);
+    let row1 = null;
+    let row2 = null;
+    let rowGroups = null;
+
+    if (validGroups.length === 0) {
+      const splitIdx = Math.ceil(ordered.length / 2);
+      row1 = ordered.slice(0, splitIdx);
+      row2 = ordered.slice(splitIdx);
+      rowGroups = [];
+    } else if (validGroups.length === 2) {
+      const g0 = ordered[0].group;
+      const g1 = ordered[ordered.length - 1].group;
+      if (g0 && g1 && g0 !== g1 && knownGroupIds.has(g0) && knownGroupIds.has(g1)) {
+        const firstSwitch = ordered.findIndex((n) => n.group !== g0);
+        if (
+          firstSwitch >= 1 &&
+          firstSwitch <= 3 &&
+          ordered.length - firstSwitch >= 1 &&
+          ordered.length - firstSwitch <= 3 &&
+          ordered.slice(firstSwitch).every((n) => n.group === g1)
+        ) {
+          row1 = ordered.slice(0, firstSwitch);
+          row2 = ordered.slice(firstSwitch);
+          const gMeta0 = validGroups.find((g) => g.id === g0);
+          const gMeta1 = validGroups.find((g) => g.id === g1);
+          rowGroups = [
+            { meta: gMeta0, members: row1 },
+            { meta: gMeta1, members: row2 },
+          ];
+        }
+      }
+    }
+
+    if (row1 && row2) {
+      const rowOfId = new Map();
+      const idxInRowOfId = new Map();
+      row1.forEach((n, i) => { rowOfId.set(n.id, 0); idxInRowOfId.set(n.id, i); });
+      row2.forEach((n, i) => { rowOfId.set(n.id, 1); idxInRowOfId.set(n.id, i); });
+
+      const maxCols = Math.max(row1.length, row2.length);
+      const wrapNodeW = maxCols === 3
+        ? clamp(Math.round(contentW), 178, 206)
+        : clamp(Math.round(contentW), 210, 268);
+      const wrapNodeH = hasSub ? 64 : 50;
+
+      const maxSameRowLabelW = edges.reduce((acc, e) => {
+        if (rowOfId.get(e.from) !== rowOfId.get(e.to) || !e.label) return acc;
+        return Math.max(acc, Math.round(estimateTextWidth(e.label, 12) + 20));
+      }, 0);
+
+      const colGap = maxCols === 3
+        ? clamp(Math.max(44, maxSameRowLabelW + 18), 44, 72)
+        : clamp(Math.max(60, maxSameRowLabelW + 20), 60, 96);
+
+      const totalW = maxCols * wrapNodeW + (maxCols - 1) * colGap;
+      const isGroupedRows = rowGroups.length === 2;
+      const gPadX = 18;
+      const gPadTop = 30;
+      const gPadBottom = 14;
+      const row1Y = isGroupedRows ? gPadTop : 0;
+      const gutter = isGroupedRows ? 44 : 54;
+      const row2Y = isGroupedRows
+        ? row1Y + wrapNodeH + gPadBottom + gutter + gPadTop
+        : row1Y + wrapNodeH + gutter;
+      const midY = isGroupedRows
+        ? row1Y + wrapNodeH + gPadBottom + gutter / 2
+        : row1Y + wrapNodeH + gutter / 2;
+
+      const wrapNodes = [];
+      const wrapById = new Map();
+      const placeRow = (rowItems, y, rankOffset) => {
+        const rw = rowItems.length * wrapNodeW + (rowItems.length - 1) * colGap;
+        let cx = (totalW - rw) / 2;
+        rowItems.forEach((n, i) => {
+          const pn = {
+            id: n.id,
+            label: n.label,
+            sub: n.sub,
+            group: n.group,
+            tone: n.tone,
+            rank: rankOffset + i,
+            x: cx,
+            y,
+            w: wrapNodeW,
+            h: wrapNodeH,
+            cx: cx + wrapNodeW / 2,
+            cy: y + wrapNodeH / 2,
+          };
+          wrapNodes.push(pn);
+          wrapById.set(pn.id, pn);
+          cx += wrapNodeW + colGap;
+        });
+      };
+
+      placeRow(row1, row1Y, 0);
+      placeRow(row2, row2Y, row1.length);
+
+      const wrapGroupBoxes = isGroupedRows
+        ? rowGroups.map(({ meta, members }) => {
+            const pMembers = members.map((m) => wrapById.get(m.id));
+            const minX = Math.min(...pMembers.map((m) => m.x));
+            const maxX = Math.max(...pMembers.map((m) => m.x + m.w));
+            const minY = Math.min(...pMembers.map((m) => m.y));
+            const maxY = Math.max(...pMembers.map((m) => m.y + m.h));
+            const labelW = Math.max(estimateTextWidth(meta.label, 12) + 18, 48);
+            const boxW = Math.max(maxX - minX + gPadX * 2, labelW + 16);
+            return {
+              id: meta.id,
+              label: meta.label,
+              x: minX - gPadX,
+              y: minY - gPadTop,
+              w: boxW,
+              h: maxY - minY + gPadTop + gPadBottom,
+              labelW,
+            };
+          })
+        : [];
+
+      let skipCount = 0;
+      const wrapEdges = edges.map((e) => {
+        const from = wrapById.get(e.from);
+        const to = wrapById.get(e.to);
+        const fr = rowOfId.get(e.from);
+        const tr = rowOfId.get(e.to);
+        const fi = idxInRowOfId.get(e.from);
+        const ti = idxInRowOfId.get(e.to);
+        const labelW = e.label ? Math.round(estimateTextWidth(e.label, 12) + 20) : 0;
+
+        let path = '';
+        let labelX = 0;
+        let labelY = 0;
+
+        if (fr === tr && ti === fi + 1) {
+          const x1 = from.x + from.w;
+          const x2 = to.x - 5;
+          const y = from.cy;
+          path = `M ${x1.toFixed(1)} ${y.toFixed(1)} L ${x2.toFixed(1)} ${y.toFixed(1)}`;
+          labelX = (x1 + x2) / 2;
+          labelY = y;
+        } else if (fr === 0 && tr === 1) {
+          const x1 = from.cx;
+          const y1 = from.y + from.h;
+          const x2 = to.cx;
+          const y2 = to.y - 5;
+          if (Math.abs(x1 - x2) < 4) {
+            path = `M ${x1.toFixed(1)} ${y1.toFixed(1)} L ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+            labelX = x1;
+            labelY = midY;
+          } else {
+            const pts = [
+              { x: x1, y: y1 },
+              { x: x1, y: midY },
+              { x: x2, y: midY },
+              { x: x2, y: y2 },
+            ];
+            path = roundedOrthoPath(pts, 12);
+            labelX = (x1 + x2) / 2;
+            labelY = midY;
+          }
+        } else if (fr === tr) {
+          const laneOffset = 22 + skipCount * 18;
+          skipCount += 1;
+          const laneY = fr === 0 ? from.y - laneOffset : from.y + from.h + laneOffset;
+          const yEdge = fr === 0 ? from.y : from.y + from.h;
+          const yEnd = fr === 0 ? to.y - 5 : to.y + to.h + 5;
+          const pts = [
+            { x: from.cx, y: yEdge },
+            { x: from.cx, y: laneY },
+            { x: to.cx, y: laneY },
+            { x: to.cx, y: yEnd },
+          ];
+          path = roundedOrthoPath(pts, 10);
+          labelX = (from.cx + to.cx) / 2;
+          labelY = laneY;
+        } else {
+          const midX = (from.cx + to.cx) / 2;
+          path = `M ${from.cx.toFixed(1)} ${(from.y + from.h).toFixed(1)} C ${midX.toFixed(1)} ${midY.toFixed(1)}, ${midX.toFixed(1)} ${midY.toFixed(1)}, ${to.cx.toFixed(1)} ${(to.y - 5).toFixed(1)}`;
+          labelX = midX;
+          labelY = midY;
+        }
+
+        return {
+          id: e.id,
+          from: e.from,
+          to: e.to,
+          label: e.label,
+          isBack: e.isBack,
+          path,
+          labelX: Number(labelX.toFixed(1)),
+          labelY: Number(labelY.toFixed(1)),
+          labelW,
+        };
+      });
+
+      return shiftAndBuild(wrapNodes, wrapGroupBoxes, wrapEdges, {
+        margin: 18,
+        layoutMode: 'wrapped-rows',
+      });
+    }
+  }
+
   // Case B: Wide lr with >=4 columns falls back to vertical tb so cards stay readable
   const isLR = requestedLR && layers.length < 4;
 
@@ -413,7 +625,9 @@ export function computeFlowLayout({
 
   const nodeW = isLR
     ? clamp(Math.round(contentW), 164, 206)
-    : clamp(Math.round(contentW), 192, maxLayerSize >= 3 ? 196 : 256);
+    : maxLayerSize === 1
+      ? clamp(Math.round(contentW), 240, 340)
+      : clamp(Math.round(contentW), 192, maxLayerSize >= 3 ? 196 : 256);
 
   const padOuter = 24;
   const positionedNodes = [];
@@ -428,8 +642,8 @@ export function computeFlowLayout({
 
   if (!isLR) {
     const colGap = 28;
-    const rowGap = 62;
-    const groupSwitchGap = 36;
+    const rowGap = 48;
+    const groupSwitchGap = 28;
 
     const maxLayerW = maxLayerSize * nodeW + (maxLayerSize - 1) * colGap;
     const centerX = padOuter + maxLayerW / 2;

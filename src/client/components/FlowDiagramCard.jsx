@@ -135,6 +135,7 @@ export function FlowDiagramCard({ data, streaming, inputActions }) {
       <svg
         className="diui-flow-svg"
         viewBox={`0 0 ${layout.width} ${layout.height}`}
+        style={idSuffix === '' ? { maxWidth: `${layout.width}px` } : undefined}
         role="img"
         aria-label={data?.title || '流程图'}
         preserveAspectRatio="xMidYMid meet"

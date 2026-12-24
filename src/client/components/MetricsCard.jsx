@@ -6,7 +6,7 @@ export function MetricsCard({ data, streaming, inputActions }) {
     ? data.items.filter((i) => i && typeof i === 'object' && i.label && Number.isFinite(Number(i.value)))
     : [];
   const unit = data?.unit || '';
-  const decimals = data?.decimals ?? 0;
+  const decimals = data?.decimals;
   const lowerIsBetter = Boolean(data?.lowerIsBetter);
 
   const [sortMode, setSortMode] = useState('default');

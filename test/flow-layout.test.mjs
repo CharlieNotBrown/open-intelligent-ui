@@ -154,7 +154,7 @@ test('4-node ungrouped lr cycle uses readable 2x2 clockwise grid', () => {
   assert.equal(back.isBack, true);
 });
 
-test('5-node lr chain automatically falls back to vertical tb layout', () => {
+test('5-node lr chain wraps cleanly into 2 wide rows', () => {
   const layout = computeFlowLayout({
     direction: 'lr',
     nodes: [
@@ -172,10 +172,44 @@ test('5-node lr chain automatically falls back to vertical tb layout', () => {
     ],
   });
   assertFiniteLayout(layout);
-  assert.ok(layout.width <= 640, `expected vertical fallback width <= 640, got ${layout.width}`);
-  for (let i = 1; i < layout.nodes.length; i++) {
-    assert.ok(layout.nodes[i].y > layout.nodes[i - 1].y);
-  }
+  assert.equal(layout.layoutMode, 'wrapped-rows');
+  assert.ok(layout.width <= 760, `expected compact width <= 760, got ${layout.width}`);
+  assert.ok(layout.height <= 360, `expected compact height <= 360, got ${layout.height}`);
+  assert.equal(layout.nodes[0].y, layout.nodes[1].y);
+  assert.equal(layout.nodes[1].y, layout.nodes[2].y);
+  assert.equal(layout.nodes[3].y, layout.nodes[4].y);
+  assert.ok(layout.nodes[3].y > layout.nodes[0].y);
+});
+
+test('5-node 2-group narrative flow (tb) uses landscape wrapped-rows with group boxes', () => {
+  const layout = computeFlowLayout({
+    direction: 'tb',
+    groups: [
+      { id: 'g1', label: '前段留存' },
+      { id: 'g2', label: '核心演示与转化' },
+    ],
+    nodes: [
+      { id: 's1', label: '1. 视觉钩子', sub: '3秒见效果', group: 'g1', tone: 'cool' },
+      { id: 's2', label: '2. 痛点共鸣', sub: '切出差异', group: 'g1', tone: 'ctrl' },
+      { id: 's3', label: '3. 实机演示', sub: '原地出图', group: 'g2', tone: 'warm' },
+      { id: 's4', label: '4. Token成本', sub: '打消顾虑', group: 'g2', tone: 'hot' },
+      { id: 's5', label: '5. 开源引导', sub: 'Star与获取', group: 'g2', tone: 'ok' },
+    ],
+    edges: [
+      { from: 's1', to: 's2', label: '吸引停留' },
+      { from: 's2', to: 's3', label: '引出方案' },
+      { from: 's3', to: 's4', label: '验证能力' },
+      { from: 's4', to: 's5', label: '降低门槛' },
+    ],
+  });
+  assertFiniteLayout(layout);
+  assert.equal(layout.layoutMode, 'wrapped-rows');
+  assert.equal(layout.groups.length, 2);
+  assert.ok(layout.width > layout.height, `expected landscape ratio, got ${layout.width}x${layout.height}`);
+  assert.ok(layout.height <= 380, `expected compact height <= 380, got ${layout.height}`);
+  assert.equal(layout.nodes[0].y, layout.nodes[1].y);
+  assert.equal(layout.nodes[2].y, layout.nodes[3].y);
+  assert.equal(layout.nodes[3].y, layout.nodes[4].y);
 });
 
 test('partial streaming nodes gracefully ignore dangling edges', () => {

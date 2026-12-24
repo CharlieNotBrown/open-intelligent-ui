@@ -162,10 +162,10 @@ registerAppTool(
           z.object({
             id: z.string().describe('Identifier usable in later formulas and highlightWhen'),
             label: z.string(),
-            formula: z.string().describe('Safe math expression referencing input/output ids'),
+            formula: z.string().describe('Safe math expression referencing input/output ids; avoid premature round()'),
             prefix: z.string().optional(),
             suffix: z.string().optional(),
-            decimals: z.number().int().min(0).max(4).optional(),
+            decimals: z.number().int().min(0).max(6).optional().describe('Optional fixed decimals (e.g. 2 for currency, 0 for integers); omit for adaptive precision'),
             note: z.string().optional().describe('Short label beside the value'),
             highlightWhen: z
               .string()
@@ -261,7 +261,7 @@ registerAppTool(
       title: z.string(),
       subtitle: z.string().optional(),
       unit: z.string().optional(),
-      decimals: z.number().int().min(0).max(4).optional(),
+      decimals: z.number().int().min(0).max(6).optional().describe('Optional fixed decimals; omit for adaptive precision'),
       lowerIsBetter: z.boolean().optional(),
       items: z
         .array(

@@ -96,26 +96,23 @@
   flex-direction: column;
   width: 100%;
   min-width: 0;
-  margin: 14px 0 18px;
-  padding: 18px 0 14px;
-  border-top: 1px solid var(--diui-line);
-  border-bottom: 1px solid var(--diui-line);
-  border-left: none;
-  border-right: none;
-  border-radius: 0;
-  background: transparent;
+  margin: 16px 0 20px;
+  padding: 16px 18px 14px;
+  border: 1px solid var(--diui-line);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--diui-ink) 1.6%, var(--diui-surface-elev));
   box-shadow: none;
   color: var(--diui-ink);
-  font-size: 14px;
-  line-height: 1.55;
+  font-size: 14.5px;
+  line-height: 1.6;
   isolation: isolate;
 }
 
 [data-diui-skin="linear"] .diui-widget {
-  margin: 12px 0 16px;
+  margin: 14px 0 18px;
   padding: 16px 18px 14px;
   border: 1px solid var(--diui-line);
-  border-radius: 14px;
+  border-radius: 12px;
   background: var(--diui-surface-elev);
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
 }
@@ -163,16 +160,50 @@
 
 .diui-title {
   margin: 0;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--diui-ink);
 }
 
 .diui-subtitle {
-  font-size: 12px;
+  font-size: 12.5px;
   color: var(--diui-ink-3);
-  font-weight: 450;
+  font-weight: 400;
+}
+
+.diui-header-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.diui-source-icon {
+  appearance: none;
+  font-family: var(--diui-mono);
+  font-size: 11px;
+  line-height: 1;
+  padding: 4px 6px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--diui-ink-3);
+  opacity: 0.4;
+  cursor: pointer;
+  transition: opacity 150ms ease, color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+}
+
+.diui-widget:hover .diui-source-icon,
+.diui-widget:focus-within .diui-source-icon {
+  opacity: 0.78;
+}
+
+.diui-source-icon:hover {
+  opacity: 1;
+  color: var(--diui-ink);
+  border-color: var(--diui-line);
+  background: color-mix(in srgb, var(--diui-ink) 4%, transparent);
 }
 
 [data-diui-skin="linear"] .diui-subtitle {
@@ -339,14 +370,14 @@
 
 .diui-card-title {
   font-size: 14.5px;
-  font-weight: 600;
-  line-height: 1.35;
+  font-weight: 500;
+  line-height: 1.4;
   color: var(--diui-ink);
 }
 
 .diui-card-sub {
   margin: 0;
-  font-size: 12.5px;
+  font-size: 13px;
   line-height: 1.55;
   color: var(--diui-ink-2);
 }
@@ -356,6 +387,7 @@
   align-items: baseline;
   gap: 6px;
   flex-wrap: wrap;
+  min-width: 0;
 }
 
 .diui-metric-big {
@@ -365,6 +397,9 @@
   letter-spacing: -0.035em;
   line-height: 1.08;
   color: var(--diui-ink);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 [data-diui-skin="linear"] .diui-metric-big {
@@ -590,8 +625,8 @@
 .diui-check-item {
   display: flex;
   align-items: flex-start;
-  gap: 11px;
-  padding: 11px 4px;
+  gap: 12px;
+  padding: 12px 6px;
   border-bottom: 1px solid var(--diui-line);
   background: transparent;
   cursor: pointer;
@@ -652,8 +687,8 @@
 }
 
 .diui-check-title {
-  font-size: 13.5px;
-  font-weight: 550;
+  font-size: 14.5px;
+  font-weight: 500;
   color: var(--diui-ink);
 }
 
@@ -663,7 +698,8 @@
 }
 
 .diui-check-detail {
-  font-size: 12.5px;
+  font-size: 13px;
+  line-height: 1.55;
   color: var(--diui-ink-2);
   word-break: break-word;
 }
@@ -716,11 +752,17 @@
   border-color: color-mix(in srgb, var(--diui-ok) 40%, transparent);
 }
 
-/* Metrics — restrained hairline list */
+/* Metrics — editorial table-strip in Quiet, bordered cards in Linear */
 .diui-metrics {
   display: flex;
   flex-direction: column;
+  gap: 0;
+  border-top: 1px solid var(--diui-line);
+}
+
+[data-diui-skin="linear"] .diui-metrics {
   gap: 8px;
+  border-top: none;
 }
 
 .diui-metric-item {
@@ -729,26 +771,40 @@
   flex-direction: column;
   gap: 7px;
   width: 100%;
-  padding: 11px 14px;
-  border-radius: 10px;
-  background: var(--diui-surface);
-  border: 1px solid transparent;
+  padding: 11px 6px;
+  border-radius: 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--diui-line);
   text-align: left;
   cursor: pointer;
-  transition: border-color 150ms ease, background-color 150ms ease;
+  transition: border-color 150ms ease, background-color 150ms ease, border-radius 150ms ease;
 }
 
 .diui-metric-item:hover {
-  border-color: var(--diui-line-strong);
+  background: color-mix(in srgb, var(--diui-ink) 2.2%, transparent);
 }
 
 .diui-metric-item.is-selected {
-  background: var(--diui-surface-elev);
-  border-color: var(--diui-accent);
+  background: color-mix(in srgb, var(--diui-ink) 3%, transparent);
+  border-radius: 8px;
 }
 
 [data-diui-skin="linear"] .diui-metric-item {
-  border-color: var(--diui-line);
+  padding: 11px 14px;
+  border-radius: 10px;
+  background: var(--diui-surface);
+  border: 1px solid var(--diui-line);
+}
+
+[data-diui-skin="linear"] .diui-metric-item:hover {
+  border-color: var(--diui-line-strong);
+}
+
+[data-diui-skin="linear"] .diui-metric-item.is-selected {
+  background: var(--diui-surface-elev);
+  border-color: var(--diui-accent);
+  border-radius: 10px;
 }
 
 .diui-metric-item-top {
@@ -766,14 +822,14 @@
 }
 
 .diui-metric-name {
-  font-size: 13.5px;
-  font-weight: 550;
+  font-size: 14.5px;
+  font-weight: 500;
   color: var(--diui-ink);
 }
 
 .diui-metric-value {
-  font-size: 14px;
-  font-weight: 650;
+  font-size: 14.5px;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   color: var(--diui-ink);
@@ -784,7 +840,7 @@
 }
 
 .diui-metric-note {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--diui-ink-3);
 }
 
@@ -815,7 +871,6 @@
   width: 100%;
   max-width: 100%;
   height: auto;
-  max-height: 540px;
   overflow: visible;
   font-family: inherit;
 }
@@ -1152,7 +1207,7 @@
   flex-shrink: 0;
 }
 
-/* Integrated Minimal Footer (no grey bar sandwich) */
+/* Integrated Minimal Footer (recedes until hover/focus) */
 .diui-footer {
   display: flex;
   flex-wrap: wrap;
@@ -1160,10 +1215,17 @@
   justify-content: space-between;
   gap: 8px 12px;
   margin-top: 12px;
-  padding: 0;
+  padding: 9px 0 0;
   min-height: 28px;
-  border: none;
+  border-top: 1px solid color-mix(in srgb, var(--diui-line) 60%, transparent);
   background: transparent;
+  opacity: 0.72;
+  transition: opacity 160ms ease;
+}
+
+.diui-widget:hover .diui-footer,
+.diui-widget:focus-within .diui-footer {
+  opacity: 1;
 }
 
 .diui-summary {

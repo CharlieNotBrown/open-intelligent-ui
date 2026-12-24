@@ -6,13 +6,19 @@ const SAFE_FUNCS = {
   min: (...args) => Math.min(...args),
   max: (...args) => Math.max(...args),
   round: (x, decimals = 0) => {
-    const p = Math.pow(10, Number(decimals) || 0);
-    return Math.round(Number(x) * p) / p;
+    const n = Number(x);
+    if (!Number.isFinite(n)) return n;
+    const d = Math.max(0, Math.min(12, Math.trunc(Number(decimals) || 0)));
+    const p = Math.pow(10, d);
+    return Math.round(n * p) / p;
   },
   ceil: (x) => Math.ceil(Number(x)),
   floor: (x) => Math.floor(Number(x)),
   abs: (x) => Math.abs(Number(x)),
-  sqrt: (x) => Math.sqrt(Math.max(0, Number(x))),
+  sqrt: (x) => {
+    const n = Number(x);
+    return n < 0 ? Number.NaN : Math.sqrt(n);
+  },
   pow: (a, b) => Math.pow(Number(a), Number(b)),
   clamp: (x, lo, hi) => Math.min(Math.max(Number(x), Number(lo)), Number(hi)),
 };
@@ -120,8 +126,10 @@ function tokenize(src) {
 }
 
 function toNum(v) {
-  const num = Number(v);
-  return Number.isFinite(num) ? num : 0;
+  if (typeof v === 'number') return v;
+  if (typeof v === 'boolean') return v ? 1 : 0;
+  if (v === null || v === undefined || v === '') return Number.NaN;
+  return Number(v);
 }
 
 export function evaluateExpr(expression, scope = {}) {
@@ -230,11 +238,9 @@ export function evaluateExpr(expression, scope = {}) {
       if (matchOp('*')) {
         left = toNum(left) * toNum(parsePower());
       } else if (matchOp('/')) {
-        const right = toNum(parsePower());
-        left = right === 0 ? 0 : toNum(left) / right;
+        left = toNum(left) / toNum(parsePower());
       } else if (matchOp('%')) {
-        const right = toNum(parsePower());
-        left = right === 0 ? 0 : toNum(left) % right;
+        left = toNum(left) % toNum(parsePower());
       } else {
         break;
       }
@@ -246,8 +252,7 @@ export function evaluateExpr(expression, scope = {}) {
     const base = parseUnary();
     if (matchOp('^')) {
       const exp = parsePower();
-      const res = Math.pow(toNum(base), toNum(exp));
-      return Number.isFinite(res) ? res : 0;
+      return Math.pow(toNum(base), toNum(exp));
     }
     return base;
   }
@@ -294,8 +299,7 @@ export function evaluateExpr(expression, scope = {}) {
           if (!matchOp(')')) throw new Error(`Expected ")" after arguments of ${name}`);
         }
         leave();
-        const out = fn(...args);
-        return typeof out === 'number' && !Number.isFinite(out) ? 0 : out;
+        return fn(...args);
       }
       if (Object.prototype.hasOwnProperty.call(scope, name)) {
         return scope[name];
@@ -310,5 +314,5 @@ export function evaluateExpr(expression, scope = {}) {
   if (pos < tokens.length) {
     throw new Error(`Unexpected trailing token "${tokens[pos].value}"`);
   }
-  return typeof result === 'number' && !Number.isFinite(result) ? 0 : result;
+  return result;
 }

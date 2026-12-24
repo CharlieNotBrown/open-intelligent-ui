@@ -1,4 +1,6 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, useContext } from 'react';
+
+export const WidgetMetaContext = React.createContext(null);
 
 export function pillToneClass(tone) {
   if (tone === 'success') return 'diui-pill diui-pill-success';
@@ -14,15 +16,7 @@ export function gridColsClass(count) {
   return 'diui-grid diui-grid-2';
 }
 
-export function formatNumber(val, decimals = 0, prefix = '', suffix = '') {
-  const n = Number(val);
-  if (!Number.isFinite(n)) return `${prefix}${val ?? ''}${suffix}`;
-  const formatted = Number(n.toFixed(decimals)).toLocaleString('zh-CN', {
-    minimumFractionDigits: decimals,
-    maximumFractionDigits: decimals,
-  });
-  return `${prefix}${formatted}${suffix}`;
-}
+export { formatNumber } from '../../shared/format-number.js';
 
 export function WidgetShell({
   title,
@@ -37,6 +31,8 @@ export function WidgetShell({
 }) {
   const [feedback, setFeedback] = useState(null);
   const timerRef = useRef(null);
+  const meta = useContext(WidgetMetaContext);
+  const onToggleSource = meta?.onToggleSource;
 
   useEffect(() => () => clearTimeout(timerRef.current), []);
 
@@ -66,7 +62,7 @@ export function WidgetShell({
 
   return (
     <div className="diui-widget" data-diui-streaming={streaming || undefined}>
-      {(title || subtitle || streaming || headerRight) ? (
+      {(title || subtitle || streaming || headerRight || onToggleSource) ? (
         <div className="diui-header">
           <div className="diui-title-group">
             {title ? <h3 className="diui-title">{title}</h3> : null}
@@ -78,7 +74,22 @@ export function WidgetShell({
               </span>
             ) : null}
           </div>
-          {headerRight || null}
+          {(headerRight || onToggleSource) ? (
+            <div className="diui-header-right">
+              {headerRight || null}
+              {onToggleSource ? (
+                <button
+                  type="button"
+                  className="diui-source-icon"
+                  title="查看源码"
+                  aria-label="查看源码"
+                  onClick={onToggleSource}
+                >
+                  {'</>'}
+                </button>
+              ) : null}
+            </div>
+          ) : null}
         </div>
       ) : null}
 
